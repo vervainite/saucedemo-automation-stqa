@@ -21,8 +21,8 @@ PERFORMANCE_GLITCH_USER = "performance_glitch_user"
 ERROR_USER = "error_user"
 VISUAL_USER = "visual_user"
 
-CUSTOMER_FIRST_NAME = "Maria"
-CUSTOMER_LAST_NAME = "Santos"
+CUSTOMER_FIRST_NAME = "Sabian"
+CUSTOMER_LAST_NAME = "Estrera"
 CUSTOMER_POSTAL_CODE = "6000"
 
 TAX_RATE = 0.08

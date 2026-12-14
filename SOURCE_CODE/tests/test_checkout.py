@@ -45,9 +45,9 @@ def test_tc_chk_001_valid_information_proceeds_to_overview(driver):
 @pytest.mark.parametrize(
     "first_name,last_name,postal_code,expected_error",
     [
-        ("", "Santos", "6000", "First Name is required"),
-        ("Maria", "", "6000", "Last Name is required"),
-        ("Maria", "Santos", "", "Postal Code is required"),
+        ("", "Estrera", "6000", "First Name is required"),
+        ("Sabian", "", "6000", "Last Name is required"),
+        ("Sabian", "Estrera", "", "Postal Code is required"),
         ("", "", "", "First Name is required"),
     ],
     ids=[
@@ -73,7 +73,7 @@ def test_tc_chk_002_to_005_required_field_validation(
 def test_tc_chk_006_numeric_postal_code_is_accepted(driver):
     """TC-CHK-006: a numeric postal code is accepted by the form."""
     checkout = go_to_checkout_information(driver)
-    checkout.fill_information("Maria", "Santos", "6000")
+    checkout.fill_information("Sabian", "Estrera", "6000")
     checkout.continue_checkout()
     assert "checkout-step-two.html" in driver.current_url
 
@@ -92,7 +92,7 @@ def test_tc_chk_007_cancel_returns_to_cart(driver):
 def test_tc_chk_008_validation_error_can_be_dismissed(driver):
     """TC-CHK-008: the required field error banner can be closed."""
     checkout = go_to_checkout_information(driver)
-    checkout.fill_information("", "Santos", "6000")
+    checkout.fill_information("", "Estrera", "6000")
     checkout.continue_checkout()
     assert checkout.is_error_present()
     checkout.dismiss_error()
@@ -112,7 +112,7 @@ def test_tc_chk_009_checkout_page_title(driver):
 def test_tc_chk_010_names_with_spaces_are_accepted(driver):
     """TC-CHK-010: a first name with a space is accepted."""
     checkout = go_to_checkout_information(driver)
-    checkout.fill_information("Maria Cristina", "Santos", "6000")
+    checkout.fill_information("Sabian John", "Estrera", "6000")
     checkout.continue_checkout()
     assert "checkout-step-two.html" in driver.current_url
 

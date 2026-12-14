@@ -78,17 +78,17 @@ the test framework.
 
 | ID | Scenario | Preconditions | Test Data | Steps | Expected Result | Actual Result | Status | Remarks |
 |---|---|---|---|---|---|---|---|---|
-| TC-CHK-001 | Valid customer information | Backpack in cart, checkout page open | Maria / Santos / 6000 | Fill all fields, click Continue | Overview page opens | checkout-step-two.html overview opened | PASS | None |
-| TC-CHK-002 | Empty first name | Checkout page open | empty / Santos / 6000 | Click Continue | "First Name is required" error | Error shown: "First Name is required"; stayed on checkout-step-one.html | PASS | None |
-| TC-CHK-003 | Empty last name | Checkout page open | Maria / empty / 6000 | Click Continue | "Last Name is required" error | Error shown: "Last Name is required" | PASS | None |
-| TC-CHK-004 | Empty postal code | Checkout page open | Maria / Santos / empty | Click Continue | "Postal Code is required" error | Error shown: "Postal Code is required" | PASS | None |
+| TC-CHK-001 | Valid customer information | Backpack in cart, checkout page open | Sabian / Estrera / 6000 | Fill all fields, click Continue | Overview page opens | checkout-step-two.html overview opened | PASS | None |
+| TC-CHK-002 | Empty first name | Checkout page open | empty / Estrera / 6000 | Click Continue | "First Name is required" error | Error shown: "First Name is required"; stayed on checkout-step-one.html | PASS | None |
+| TC-CHK-003 | Empty last name | Checkout page open | Sabian / empty / 6000 | Click Continue | "Last Name is required" error | Error shown: "Last Name is required" | PASS | None |
+| TC-CHK-004 | Empty postal code | Checkout page open | Sabian / Estrera / empty | Click Continue | "Postal Code is required" error | Error shown: "Postal Code is required" | PASS | None |
 | TC-CHK-005 | All fields empty | Checkout page open | empty / empty / empty | Click Continue | "First Name is required" error | Error shown: "First Name is required" | PASS | None |
-| TC-CHK-006 | Numeric postal code | Checkout page open | Maria / Santos / 6000 | Fill fields, click Continue | Overview page opens | Overview opened with postal code 6000 | PASS | None |
+| TC-CHK-006 | Numeric postal code | Checkout page open | Sabian / Estrera / 6000 | Fill fields, click Continue | Overview page opens | Overview opened with postal code 6000 | PASS | None |
 | TC-CHK-007 | Cancel checkout information | Checkout page open | none | Click Cancel | Cart page opens | Cancel returned to cart.html | PASS | None |
 | TC-CHK-008 | Dismiss validation error | Checkout page open | empty first name | Trigger the error, click the close icon | Error banner disappears | Error banner closed and no longer displayed | PASS | None |
 | TC-CHK-009 | Checkout page title | Checkout page open | none | Read the page title | "Checkout: Your Information" | Page title is "Checkout: Your Information" | PASS | None |
-| TC-CHK-010 | Name with space | Checkout page open | Maria Cristina / Santos / 6000 | Fill fields, click Continue | Overview page opens | First name "Maria Cristina" accepted; overview opened | PASS | None |
-| TC-CHK-011 | error_user continue | error_user on checkout page | Maria / Santos / 6000 | Fill fields, click Continue | Overview page opens | Continue left the page on checkout-step-one.html; overview never opened | FAIL | Defect probe, BUG-004. Screenshot: SCREENSHOTS/TC-CHK-011_error_user_continue.png |
+| TC-CHK-010 | Name with space | Checkout page open | Sabian John / Estrera / 6000 | Fill fields, click Continue | Overview page opens | First name "Sabian John" accepted; overview opened | PASS | None |
+| TC-CHK-011 | error_user continue | error_user on checkout page | Sabian / Estrera / 6000 | Fill fields, click Continue | Overview page opens | Continue left the page on checkout-step-one.html; overview never opened | FAIL | Defect probe, BUG-004. Screenshot: SCREENSHOTS/TC-CHK-011_error_user_continue.png |
 
 ## 5. Checkout Overview and Order Completion
 

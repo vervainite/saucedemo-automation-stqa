@@ -137,7 +137,7 @@ order and times out.
 
 1. Log in as error_user.
 2. Add Sauce Labs Backpack to the cart, open the cart and click Checkout.
-3. Enter Maria / Santos / 6000 on the checkout information form.
+3. Enter Sabian / Estrera / 6000 on the checkout information form.
 4. Click Continue.
 
 **Expected result**

@@ -199,9 +199,9 @@ Two data tables run one test function over several inputs: login negative cases
 @pytest.mark.parametrize(
     "first_name,last_name,postal_code,expected_error",
     [
-        ("", "Santos", "6000", "First Name is required"),
-        ("Maria", "", "6000", "Last Name is required"),
-        ("Maria", "Santos", "", "Postal Code is required"),
+        ("", "Estrera", "6000", "First Name is required"),
+        ("Sabian", "", "6000", "Last Name is required"),
+        ("Sabian", "Estrera", "", "Postal Code is required"),
         ("", "", "", "First Name is required"),
     ],
     ids=["TC-CHK-002-empty-first-name", "TC-CHK-003-empty-last-name",

@@ -86,12 +86,12 @@
 
 | Field | Value |
 |---|---|
-| First name | Maria |
-| Last name | Santos |
+| First name | Sabian |
+| Last name | Estrera |
 | Postal code | 6000 |
 
 Additional data sets: empty first name, empty last name, empty postal code, all fields
-empty, and first name with a space ("Maria Cristina").
+empty, and first name with a space ("Sabian John").
 
 ### 5.3 Catalogue
 
