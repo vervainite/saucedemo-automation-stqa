@@ -55,7 +55,7 @@ object. Locators live in one place, so a changed element only needs one edit.
 
 | Class | Responsibility | Key methods |
 |---|---|---|
-| BasePage | Shared waits and element actions, exception handling | `find`, `click`, `click_and_wait`, `js_click`, `type`, `get_text`, `is_visible`, `is_present`, `wait_for_url` |
+| BasePage | Shared waits and element actions, exception handling | `find`, `click`, `click_and_wait`, `js_click`, `type`, `js_set_value`, `get_text`, `is_visible`, `is_present`, `wait_for_url` |
 | LoginPage | Login form and error banner | `open`, `login`, `get_error_message`, `dismiss_error`, `is_loaded` |
 | InventoryPage | Product grid, sorting, badge, menu | `get_products`, `add_to_cart`, `remove_from_cart`, `sort_by`, `open_product`, `open_cart`, `logout` |
 | CartPage | Cart lines and navigation | `get_item_names`, `get_item_prices`, `remove_item`, `remove_all_items`, `continue_shopping`, `checkout` |
@@ -122,8 +122,10 @@ The expected result is the button switching to Remove, so the method cannot repo
 success until the application really changed state.
 
 4. `type` verifies its work. After `clear()` and `send_keys()`, it reads the field's
-   value back and repeats up to three times if the text did not stick, which happens
-   when a React re-render replaces the input state during fast typing. For the checkout
+   value back. Headless Chrome 158 sometimes drops keyboard input on the checkout form,
+   so when the value did not stick, `js_set_value` sets the text through the field's own
+   input handler (`HTMLInputElement` value setter plus an `input` event) and the value
+   is read back again. The whole attempt repeats up to four times. For the checkout
    form, `continue_checkout` also refills and resubmits when a validation error appears
    even though complete data was supplied.
 
@@ -231,7 +233,7 @@ a product must be found by its own name.
 |---|---|
 | BasePage.is_visible / is_present | Catch TimeoutException and return False instead of crashing |
 | click_and_wait | Catch TimeoutException, retry the click, re-raise after the final attempt |
-| BasePage.type | Read the field value back after typing and retry up to three times if it is empty or stale |
+| BasePage.type | Read the field value back after typing, fall back to js_set_value, retry up to four times, skip stale elements |
 | CheckoutPage.continue_checkout | Refill and resubmit when complete data is followed by a validation error |
 | InventoryPage.get_cart_badge_count | Treat StaleElementReferenceException as zero until the badge re-renders |
 | Screenshot hook | Wrapped in try/except so a screenshot problem cannot hide the original failure |
@@ -260,8 +262,14 @@ documented expectation for those accounts and records the result:
 | TC-PROD-016 | problem_user | Six distinct product images | One image reused for all six products |
 | TC-PROD-017 | problem_user | Remove clears the item | Remove on the grid does nothing |
 | TC-PROD-018 | problem_user | Sorting Z to A reorders the grid | Grid order does not change |
-| TC-CHK-011 | error_user | Continue opens the overview | Stays on the information page |
+| TC-PROD-019 | visual_user | Prices match the catalogue | Random wrong prices are shown on the cards |
+| TC-PROD-020 | visual_user | Backpack card shows the Backpack image | Backpack card uses the sl-404 placeholder image |
+| TC-PROD-021 | problem_user | Backpack opens the Backpack detail page | Detail page opens Sauce Labs Fleece Jacket |
 | TC-CART-014 | error_user | Item can be added to the cart | Passes, item is shown correctly |
+| TC-CART-015 | visual_user | Checkout button aligns with Continue Shopping | Checkout button sits at the top of the page (y=0) |
+| TC-CHK-011 | error_user | Form stays on the information page with a Last Name error | Continue opens the overview with Last Name empty |
+| TC-CHK-012 | error_user | Last Name accepts typed text | Last Name field stays empty |
+| TC-CHK-013 | problem_user | Typed checkout information is kept | Form shows ['Estrera', '', '6000'] instead of the typed values |
 
 These are intentional demonstration behaviours, not production defects. They are reported
 separately so the main regression suite stays meaningful.

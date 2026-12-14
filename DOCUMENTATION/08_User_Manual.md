@@ -68,7 +68,7 @@ Terminal notes:
 - `-v` lists every test name, already enabled in `pytest.ini`.
 - `-ra` prints a short summary of non-passing tests, already enabled.
 - A failed test writes a PNG file to `screenshots/` automatically.
-- The exit code is 0 when all tests pass and 1 when at least one test fails, so four
+- The exit code is 0 when all tests pass and 1 when at least one test fails, so ten
   failures are expected in a normal run.
 
 ## 4. Reading the HTML report
@@ -100,13 +100,17 @@ The password for every account is `secret_sauce`.
 - `standard_user` is the normal shopping account.
 - `locked_out_user` is rejected at login.
 - `problem_user` logs in but shows intentional problems: duplicate product images, a
-  Remove button that does not work on the inventory grid, and sorting that does nothing.
+  Remove button that does not work on the inventory grid, sorting that does nothing,
+  a product name that opens the wrong detail page, and checkout fields that drop or
+  change typed information.
 - `performance_glitch_user` logs in and works, but every page is slow (about 6 seconds
   for the login redirect).
-- `error_user` can shop, but the Continue button on checkout information does not move
-  to the overview.
-- `visual_user` logs in normally; differences are visual only. Login is checked by
-  TC-LOGIN-014.
+- `error_user` can shop, but the Last Name field on checkout information does not
+  accept typed text, and Continue still moves to the overview with Last Name empty.
+- `visual_user` logs in normally; differences are visual only: wrong prices on the
+  inventory cards, a wrong Backpack image, and a Checkout button that overlaps the
+  header on the cart page. Login is checked by TC-LOGIN-014; the visual anomalies are
+  checked by defect probes.
 
 The tests for these accounts are marked `defect_probe`. Their failures are expected and
 are explained in the bug reports.
@@ -119,6 +123,7 @@ are explained in the bug reports.
 | Browser does not open | Running headless without noticing | Unset `HEADLESS` or set it to `false` |
 | Tests time out on the login page | No internet or SauceDemo is down | Check the site in a browser and rerun |
 | Click does nothing on the cart icon | Known headless issue with the fixed header | The framework already uses `js_click` for header and menu links; do not replace it with a plain click |
+| Checkout fields stay empty in headless mode | Headless Chrome drops keyboard input on the checkout form | The framework keeps `send_keys` first and falls back to `js_set_value`; do not remove the fallback |
 | Screenshots missing | The test failed before a browser existed | Only tests with a browser can capture screenshots |
 | Report has broken images | The report was opened from another machine | Use the self-contained report option, which embeds the images |
 

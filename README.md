@@ -6,7 +6,7 @@
 
 **Instructor:** Mr. Joie Velasco
 
-**Date submitted:** 14 December 2026
+**Date submitted:** 15 December 2026
 
 **GitHub repository:** https://github.com/vervainite/saucedemo-automation-stqa
 
@@ -18,9 +18,9 @@ WebDriver, follows the Page Object Model, and covers six modules: login, product
 inventory, shopping cart, checkout information, checkout overview, and order
 completion/logout.
 
-- 71 automated test cases (requirement: at least 50)
-- 67 passed, 4 failed defect probes, 0 skipped
-- 4 documented defects, all reproducible
+- 77 automated test cases (requirement: at least 50)
+- 67 passed, 10 failed defect probes, 0 skipped
+- 10 documented defects, all reproducible
 - HTML report with embedded failure screenshots
 
 ## Objectives
@@ -37,10 +37,10 @@ completion/logout.
 |---|---|
 | SOURCE_CODE/ | Framework: pages, tests, config, utilities, conftest.py, pytest.ini, requirements.txt |
 | DOCUMENTATION/ | SRS, test plan, scenarios, test cases, execution report, defect report, summary report, user manual, technical documentation |
-| TEST_CASES/ | Test_Cases.csv (all 71 cases in spreadsheet form) |
+| TEST_CASES/ | Test_Cases.csv (all 77 cases in spreadsheet form) |
 | TEST_REPORTS/ | test_report.html (self-contained) and test_results.xml (JUnit) |
 | SCREENSHOTS/ | Evidence screenshots from the final execution |
-| BUG_REPORTS/ | One report per defect (BUG-001 to BUG-004) |
+| BUG_REPORTS/ | One report per defect (BUG-001 to BUG-010) |
 | PRESENTATION/ | Project presentation slides |
 
 ## How to run the tests
@@ -70,13 +70,13 @@ Default accounts use password `secret_sauce` (e.g. `standard_user`). See
 | Module | Cases | Passed | Failed |
 |---|---|---|---|
 | Login | 14 | 14 | 0 |
-| Inventory | 18 | 15 | 3 |
-| Cart | 14 | 14 | 0 |
-| Checkout information | 11 | 10 | 1 |
+| Inventory | 21 | 15 | 6 |
+| Cart | 15 | 14 | 1 |
+| Checkout information | 13 | 10 | 3 |
 | Checkout overview / order | 11 | 11 | 0 |
 | Logout | 3 | 3 | 0 |
-| **Total** | **71** | **67** | **4** |
+| **Total** | **77** | **67** | **10** |
 
-Pass rate (excluding skipped): 94.37%. The four failures are deliberate defect
+Pass rate (excluding skipped): 87.01%. The ten failures are deliberate defect
 probes against the SauceDemo anomaly accounts and are documented in
 `DOCUMENTATION/06_Defect_Report.md`.

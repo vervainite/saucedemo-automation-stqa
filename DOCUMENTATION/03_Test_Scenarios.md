@@ -30,6 +30,8 @@ case details, including preconditions, data, steps and status, are in
 | TS-INV-05 | Open a product detail page | UI | TC-PROD-014 |
 | TS-INV-06 | Open the sidebar menu | UI | TC-PROD-015 |
 | TS-INV-07 | Observe the problem_user inventory anomalies | Defect probe | TC-PROD-016 to TC-PROD-018 |
+| TS-INV-08 | Observe the problem_user product detail anomaly | Defect probe | TC-PROD-021 |
+| TS-INV-09 | Observe the visual_user inventory anomalies (prices and Backpack image) | Defect probe | TC-PROD-019, TC-PROD-020 |
 
 ## 3. Shopping Cart
 
@@ -41,6 +43,7 @@ case details, including preconditions, data, steps and status, are in
 | TS-CART-04 | Continue shopping and keep the badge | Functional | TC-CART-006, TC-CART-008 |
 | TS-CART-05 | Proceed from the cart to checkout | Functional | TC-CART-007 |
 | TS-CART-06 | Check that error_user can fill the cart | Defect probe | TC-CART-014 |
+| TS-CART-07 | Observe the visual_user cart layout anomaly | Defect probe | TC-CART-015 |
 
 ## 4. Checkout Information
 
@@ -51,7 +54,8 @@ case details, including preconditions, data, steps and status, are in
 | TS-CHK-03 | Cancel the information page | Functional | TC-CHK-007 |
 | TS-CHK-04 | Dismiss the required field error banner | UI | TC-CHK-008 |
 | TS-CHK-05 | Check the information page title | UI | TC-CHK-009 |
-| TS-CHK-06 | Observe the error_user checkout anomaly | Defect probe | TC-CHK-011 |
+| TS-CHK-06 | Observe the error_user checkout anomalies | Defect probe | TC-CHK-011, TC-CHK-012 |
+| TS-CHK-07 | Observe the problem_user checkout form anomaly | Defect probe | TC-CHK-013 |
 
 ## 5. Checkout Overview and Order Completion
 
@@ -78,9 +82,9 @@ case details, including preconditions, data, steps and status, are in
 | Module | Scenarios | Test cases |
 |---|---|---|
 | Login | 10 | 14 |
-| Inventory | 7 | 18 |
-| Cart | 6 | 14 |
-| Checkout information | 6 | 11 |
+| Inventory | 9 | 21 |
+| Cart | 7 | 15 |
+| Checkout information | 7 | 13 |
 | Overview and order | 8 | 11 |
 | Logout | 2 | 3 |
-| **Total** | **39** | **71** |
+| **Total** | **43** | **77** |

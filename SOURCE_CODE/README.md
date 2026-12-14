@@ -9,7 +9,7 @@ Study of the SauceDemo E-Commerce Application*.
 
 ## What the framework covers
 
-- 71 automated test cases across the six SauceDemo modules: login, inventory, cart,
+- 77 automated test cases across the six SauceDemo modules: login, inventory, cart,
   checkout information, checkout overview and order completion/logout.
 - Positive, negative, boundary, UI, data validation and regression checks.
 - Page Object Model with one class per page and a shared `BasePage`.
@@ -57,7 +57,7 @@ is not set.
 ## Running the tests
 
 The fastest way: double-click `run_tests.bat`. It checks Python and the packages
-(installing them if needed), runs all 71 tests with a visible Chrome window, writes
+(installing them if needed), runs all 77 tests with a visible Chrome window, writes
 the HTML and XML reports, and opens the report when it finishes. To run without a
 browser window:
 
@@ -117,7 +117,7 @@ test automatically:
 pytest --reruns 2 --reruns-delay 2
 ```
 
-The four defect probes still fail on every retry, because the application itself
+The ten defect probes still fail on every retry, because the application itself
 misbehaves for those accounts.
 
 Add `-v` for a verbose terminal listing, or `-ra` for a short summary of non-passing tests.
@@ -138,9 +138,9 @@ SOURCE_CODE/
 │   └── overview_page.py       order summary, totals, finish and cancel
 ├── tests/
 │   ├── test_login.py          TC-LOGIN-001 .. 014
-│   ├── test_inventory.py      TC-PROD-001 .. 018
-│   ├── test_cart.py           TC-CART-001 .. 014
-│   ├── test_checkout.py       TC-CHK-001 .. 011
+│   ├── test_inventory.py      TC-PROD-001 .. 021
+│   ├── test_cart.py           TC-CART-001 .. 015
+│   ├── test_checkout.py       TC-CHK-001 .. 013
 │   ├── test_order.py          TC-OVR-001 .. 007, TC-ORD-001 .. 003, 006
 │   └── test_logout.py         TC-ORD-004, 005, 007
 ├── utilities/
@@ -163,12 +163,12 @@ All accounts use the password `secret_sauce`.
 |---|---|
 | standard_user | Normal shopping flow, all tests pass |
 | locked_out_user | Login is rejected with a locked out error |
-| problem_user | Logs in; shows intentional anomalies (images, sorting, remove) |
+| problem_user | Logs in; shows intentional anomalies (images, sorting, remove, product detail, checkout form) |
 | performance_glitch_user | Logs in, but every action is slower |
-| error_user | Logs in; checkout step can fail intentionally |
-| visual_user | Logs in; visual differences only (TC-LOGIN-014) |
+| error_user | Logs in; Last Name rejects typing and checkout validation is bypassed |
+| visual_user | Logs in; wrong prices, Backpack placeholder image, misplaced Checkout button (TC-PROD-019, 020, TC-CART-015) |
 
-The four `defect_probe` tests in the suite follow the instructor note in the project
+The ten `defect_probe` tests in the suite follow the instructor note in the project
 guidelines: they record how the special accounts behave instead of treating every
 unexpected result as a normal-account bug. Their failures are explained in the
 documentation and bug reports.
@@ -184,12 +184,12 @@ documentation and bug reports.
 | Module | Test IDs | Tests |
 |---|---|---|
 | Login and authentication | TC-LOGIN-001 .. TC-LOGIN-014 | 14 |
-| Product inventory | TC-PROD-001 .. TC-PROD-018 | 18 |
-| Shopping cart | TC-CART-001 .. TC-CART-014 | 14 |
-| Checkout information | TC-CHK-001 .. TC-CHK-011 | 11 |
+| Product inventory | TC-PROD-001 .. TC-PROD-021 | 21 |
+| Shopping cart | TC-CART-001 .. TC-CART-015 | 15 |
+| Checkout information | TC-CHK-001 .. TC-CHK-013 | 13 |
 | Checkout overview and order | TC-OVR-001 .. TC-OVR-007, TC-ORD-001 .. TC-ORD-003, TC-ORD-006 | 11 |
 | Logout and access control | TC-ORD-004, TC-ORD-005, TC-ORD-007 | 3 |
-| **Total** | | **71** |
+| **Total** | | **77** |
 
 ## Author
 

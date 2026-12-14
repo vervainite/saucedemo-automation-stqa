@@ -77,10 +77,10 @@
 |---|---|---|
 | standard_user | secret_sauce | Main positive path |
 | locked_out_user | secret_sauce | Login rejection (TC-LOGIN-006) |
-| problem_user | secret_sauce | Anomaly probes (TC-PROD-016 to 018) |
+| problem_user | secret_sauce | Anomaly probes (TC-PROD-016 to 018, TC-PROD-021, TC-CHK-013) |
 | performance_glitch_user | secret_sauce | Slow login (TC-LOGIN-013) |
-| error_user | secret_sauce | Checkout anomaly probe (TC-CART-014, TC-CHK-011) |
-| visual_user | secret_sauce | Login check (TC-LOGIN-014) |
+| error_user | secret_sauce | Anomaly probes (TC-CART-014, TC-CHK-011, TC-CHK-012) |
+| visual_user | secret_sauce | Anomaly probes (TC-LOGIN-014, TC-PROD-019, TC-PROD-020, TC-CART-015) |
 
 ### 5.2 Customer information
 
@@ -112,9 +112,9 @@ Two-product totals used in the overview tests: Backpack (29.99) + Bike Light (9.
 | Phase | Activity | Output | Status |
 |---|---|---|---|
 | 1 | Read the guidelines, explore SauceDemo, list scenarios | Requirement list, scenario list | Completed |
-| 2 | Write test cases and expected results | 71 documented test cases | Completed |
+| 2 | Write test cases and expected results | 77 documented test cases | Completed |
 | 3 | Build the framework: config, page objects, fixtures | Runnable POM framework | Completed |
-| 4 | Implement the automated tests and defect probes | 71 automated tests | Completed |
+| 4 | Implement the automated tests and defect probes | 77 automated tests | Completed |
 | 5 | Execute the suite and investigate failures | HTML report, XML, screenshots | Completed |
 | 6 | Write the defect, execution and summary reports | Reports | Completed |
 | 7 | Prepare the presentation and package the submission | PPTX, ZIP | Completed |
@@ -132,7 +132,7 @@ All phases were done in the week before the 13 December 2026 deadline.
 
 ### 7.2 Exit criteria
 
-1. All 71 test cases have been executed.
+1. All 77 test cases have been executed.
 2. Every failure has been analysed and classified as a defect or as intentional
    account behaviour.
 3. The HTML report and JUnit XML are generated from the final run.
@@ -152,7 +152,8 @@ test starts from a fresh browser session.
 | SauceDemo is offline | Whole suite cannot run | Re-run later; tests are isolated per browser session |
 | Chrome and ChromeDriver version mismatch | Driver will not start | Use the matching driver and `CHROMEDRIVER` variable |
 | Headless Chrome drops a synthetic click on the fixed header | A test would fail wrongly | Header and menu links use the element's own click handler; other actions retry until the expected result appears |
-| Special accounts behave intentionally badly | Failed tests on `problem_user` and `error_user` | Failures are analysed and documented as observed behaviour |
+| Special accounts behave intentionally badly | Failed tests on `problem_user`, `error_user` and `visual_user` | Failures are analysed and documented as observed behaviour |
+| Headless Chrome drops keyboard input on checkout fields | Checkout tests would fail wrongly | `BasePage.type` reads the value back and falls back to the field's input event |
 | Internet latency | Slow tests, occasional timeout | Explicit waits of 10 seconds and 30 seconds for the slow account |
 | Parallel runs overwrite screenshots | Lost evidence | Screenshot names include a timestamp and a random suffix |
 

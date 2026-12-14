@@ -4,7 +4,7 @@
 
 **Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
 
-**Execution date:** 14 December 2026
+**Execution date:** 15 December 2026
 
 The Status column shows the result of the final automated run recorded in
 `05_Test_Execution_Report.md`. The Actual Result column records what the test observed
@@ -54,6 +54,9 @@ the test framework.
 | TC-PROD-016 | problem_user images | problem_user logged in | none | Read all image sources | Six distinct images are shown | Only 1 unique image source found across 6 products; all cards show the same image | FAIL | Defect probe, BUG-001. Screenshot: SCREENSHOTS/TC-PROD-016_problem_user_images.png |
 | TC-PROD-017 | problem_user remove | problem_user logged in | Sauce Labs Backpack | Add the product, click Remove | The item leaves the cart, badge becomes 0 | Cart badge stayed at 1 after clicking Remove; product was not removed | FAIL | Defect probe, BUG-002. Screenshot: SCREENSHOTS/TC-PROD-017_problem_user_remove.png |
 | TC-PROD-018 | problem_user sorting | problem_user logged in | none | Select Name (Z to A) | Grid switches to descending order | Grid order did not change after selecting Name (Z to A); first product remained Sauce Labs Backpack | FAIL | Defect probe, BUG-003. Screenshot: SCREENSHOTS/TC-PROD-018_problem_user_sorting.png |
+| TC-PROD-019 | visual_user prices | visual_user logged in | catalogue prices 29.99, 9.99, 15.99, 49.99, 7.99, 15.99 | Read the price of every product card | Prices match the catalogue | Inventory cards showed $94.66, $66.16, $38.81, $46.07, $90.86 and $21.98 instead of the catalogue prices; the wrong prices change on every login | FAIL | Defect probe, BUG-007. Screenshot: SCREENSHOTS/TC-PROD-019_visual_user_prices.png |
+| TC-PROD-020 | visual_user Backpack image | visual_user logged in | Sauce Labs Backpack | Read the Backpack image source | Source contains "sauce-backpack" | Backpack image source was https://www.saucedemo.com/assets/sl-404-Cq1a9k9X.jpg (a pug placeholder) | FAIL | Defect probe, BUG-008. Screenshot: SCREENSHOTS/TC-PROD-020_visual_user_backpack_image.png |
+| TC-PROD-021 | problem_user product detail | problem_user logged in | Sauce Labs Backpack | Click the product name, read the detail page name | Detail page shows Sauce Labs Backpack | Detail page opened inventory-item.html?id=5 showing Sauce Labs Fleece Jacket | FAIL | Defect probe, BUG-010. Screenshot: SCREENSHOTS/TC-PROD-021_problem_user_detail.png |
 
 ## 3. Shopping Cart
 
@@ -73,6 +76,7 @@ the test framework.
 | TC-CART-012 | Checkout buttons visible | Cart open | none | Inspect the buttons | Checkout and Continue Shopping are visible | Checkout and Continue Shopping buttons visible | PASS | None |
 | TC-CART-013 | Prices match catalogue | Backpack and Onesie in cart | 29.99 and 7.99 | Read cart prices | 29.99 and 7.99 | Cart prices matched 29.99 and 7.99 | PASS | None |
 | TC-CART-014 | error_user cart | error_user logged in | Sauce Labs Backpack | Add the product, open the cart | Product and badge are shown | error_user added the Backpack; cart lists it and the badge is shown | PASS | None |
+| TC-CART-015 | visual_user checkout button position | visual_user logged in, Backpack in cart | none | Compare the Checkout and Continue Shopping button positions | Both buttons sit on the same footer row | Checkout button sat at y=0 overlapping the header; Continue Shopping sat at y=392 | FAIL | Defect probe, BUG-009. Screenshot: SCREENSHOTS/TC-CART-015_visual_user_checkout_button.png |
 
 ## 4. Checkout Information
 
@@ -88,7 +92,9 @@ the test framework.
 | TC-CHK-008 | Dismiss validation error | Checkout page open | empty first name | Trigger the error, click the close icon | Error banner disappears | Error banner closed and no longer displayed | PASS | None |
 | TC-CHK-009 | Checkout page title | Checkout page open | none | Read the page title | "Checkout: Your Information" | Page title is "Checkout: Your Information" | PASS | None |
 | TC-CHK-010 | Name with space | Checkout page open | Sabian John / Estrera / 6000 | Fill fields, click Continue | Overview page opens | First name "Sabian John" accepted; overview opened | PASS | None |
-| TC-CHK-011 | error_user continue | error_user on checkout page | Sabian / Estrera / 6000 | Fill fields, click Continue | Overview page opens | Continue left the page on checkout-step-one.html; overview never opened | FAIL | Defect probe, BUG-004. Screenshot: SCREENSHOTS/TC-CHK-011_error_user_continue.png |
+| TC-CHK-011 | error_user blank Last Name | error_user on checkout page | Sabian / Estrera / 6000 | Fill fields, click Continue | Form stays on checkout-step-one.html with "Last Name is required" | Last Name stayed empty, yet Continue opened checkout-step-two.html (Checkout: Overview) with no validation message | FAIL | Defect probe, BUG-004. Screenshot: SCREENSHOTS/TC-CHK-011_error_user_continue.png |
+| TC-CHK-012 | error_user Last Name input | error_user on checkout page | Estrera | Type into Last Name, read the field value | Field shows "Estrera" | Last Name field showed '' after typing "Estrera" | FAIL | Defect probe, BUG-005. Screenshot: SCREENSHOTS/TC-CHK-012_error_user_last_name.png |
+| TC-CHK-013 | problem_user checkout form | problem_user on checkout page | Sabian / Estrera / 6000 | Fill all fields, read the field values | Fields show Sabian, Estrera and 6000 | Form showed ['Estrera', '', '6000'] after typing the customer information | FAIL | Defect probe, BUG-006. Screenshot: SCREENSHOTS/TC-CHK-013_problem_user_checkout_fields.png |
 
 ## 5. Checkout Overview and Order Completion
 
@@ -118,11 +124,11 @@ the test framework.
 
 | Result | Count |
 |---|---|
-| Total test cases | 71 |
+| Total test cases | 77 |
 | Passed | 67 |
-| Failed | 4 |
+| Failed | 10 |
 | Skipped | 0 |
-| Pass rate (excluding skipped) | 94.37 percent |
+| Pass rate (excluding skipped) | 87.01 percent |
 
-The four failures are the defect probes for the special accounts. They are explained in
+The ten failures are the defect probes for the special accounts. They are explained in
 `06_Defect_Report.md`.
