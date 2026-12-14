@@ -1,3 +1,5 @@
+"""Logout and session protection tests (TC-ORD-004, TC-ORD-005, TC-ORD-007)."""
+
 import pytest
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -7,6 +9,7 @@ from pages.login_page import LoginPage
 
 
 def login_inventory(driver):
+    """Log in as standard_user and return the InventoryPage."""
     login = LoginPage(driver)
     login.open()
     login.login(STANDARD_USER, PASSWORD)
@@ -28,6 +31,7 @@ def test_tc_ord_005_inventory_is_protected_after_logout(driver):
     """TC-ORD-005: opening the inventory URL after logout is denied."""
     inventory = login_inventory(driver)
     inventory.logout()
+    # Try to open the protected inventory page directly after logging out.
     driver.get(INVENTORY_URL)
     login = LoginPage(driver)
     WebDriverWait(driver, 10).until(lambda d: login.is_error_present(timeout=1))

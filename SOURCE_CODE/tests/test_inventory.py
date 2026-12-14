@@ -1,9 +1,24 @@
+"""Inventory tests (TC-PROD-001 to TC-PROD-021).
+
+TC-PROD-001..015 test the normal standard_user flow on the products page.
+TC-PROD-016..021 are defect probes: they assert how the page SHOULD behave
+for the problem_user and visual_user accounts. Where SauceDemo has a real
+bug these tests fail on purpose, and the failure hook in conftest.py saves
+the screenshot that is attached to the bug report.
+"""
+
 import pytest
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-from config.config import EXPECTED_PRODUCTS, PASSWORD, PROBLEM_USER, STANDARD_USER, VISUAL_USER
+from config.config import (
+    EXPECTED_PRODUCTS,
+    PASSWORD,
+    PROBLEM_USER,
+    STANDARD_USER,
+    VISUAL_USER,
+)
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 
@@ -13,6 +28,7 @@ ONESIE = "Sauce Labs Onesie"
 
 
 def login_inventory(driver, user=STANDARD_USER):
+    """Log in as `user` and return the InventoryPage for the product grid."""
     login = LoginPage(driver)
     login.open()
     login.login(user, PASSWORD)
@@ -84,6 +100,7 @@ def test_tc_prod_008_sort_products_a_to_z(driver):
     """TC-PROD-008: sorting A to Z lists products alphabetically."""
     page = login_inventory(driver)
     names = page.get_product_names()
+    # Sort Z to A first so the next A to Z sort visibly changes the order.
     page.sort_by("za")
     page.wait_for_sorted(sorted(names, reverse=True))
     page.sort_by("az")
@@ -131,6 +148,7 @@ def test_tc_prod_012_product_images_displayed(driver):
     sources = page.get_product_image_sources()
     alts = page.get_product_image_alts()
     assert len(sources) == 6
+    # Six products should show six different image files.
     assert len(set(sources)) == 6
     assert all(src and src.startswith("http") for src in sources)
     assert all(alt for alt in alts)
@@ -154,6 +172,7 @@ def test_tc_prod_014_product_detail_page_opens(driver):
     assert "inventory-item.html" in driver.current_url
     detail_name = driver.find_element(By.CLASS_NAME, "inventory_details_name").text
     assert "Sauce Labs Fleece Jacket" in detail_name
+    # Going back with the browser returns to the product grid.
     driver.back()
     assert "inventory.html" in driver.current_url
     assert page.is_loaded()
@@ -173,6 +192,8 @@ def test_tc_prod_015_sidebar_menu_opens(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_016_problem_user_product_images_are_unique(driver):
     """TC-PROD-016: problem_user should still show each product's own image."""
+    # Defect probe: expected to fail because problem_user shows the same
+    # image for every product.
     page = login_inventory(driver, PROBLEM_USER)
     sources = page.get_product_image_sources()
     assert len(set(sources)) == len(sources), (
@@ -185,9 +206,13 @@ def test_tc_prod_016_problem_user_product_images_are_unique(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_017_problem_user_can_remove_from_inventory(driver):
     """TC-PROD-017: the Remove button on the grid should clear the item."""
+    # Defect probe: expected to fail because the Remove click has no effect
+    # for problem_user. The test clicks directly (no retry helper) and polls
+    # the badge for 3 seconds so the bug fails fast with a clear message.
     page = login_inventory(driver, PROBLEM_USER)
     page.add_to_cart(BACKPACK)
-    page.click((By.XPATH, page._card_button_xpath(BACKPACK, "remove")))
+    remove_button = (By.XPATH, page._card_button_xpath(BACKPACK, "remove"))
+    page.click(remove_button)
     try:
         WebDriverWait(driver, 3).until(
             lambda _: page.get_cart_badge_count() == 0
@@ -203,6 +228,8 @@ def test_tc_prod_017_problem_user_can_remove_from_inventory(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_018_problem_user_sorting_works(driver):
     """TC-PROD-018: Z to A sorting should reorder problem_user's grid."""
+    # Defect probe: expected to fail because the sort dropdown does not
+    # reorder the product grid for problem_user.
     page = login_inventory(driver, PROBLEM_USER)
     expected = sorted(page.get_product_names(), reverse=True)
     page.sort_by("za")
@@ -221,6 +248,8 @@ def test_tc_prod_018_problem_user_sorting_works(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_019_visual_user_prices_match_catalogue(driver):
     """TC-PROD-019: visual_user should show the catalogue price for every product."""
+    # Defect probe: expected to fail because visual_user shows wrong,
+    # randomly generated prices on every login.
     page = login_inventory(driver, VISUAL_USER)
     names = page.get_product_names()
     expected = [EXPECTED_PRODUCTS[name] for name in names]
@@ -234,6 +263,8 @@ def test_tc_prod_019_visual_user_prices_match_catalogue(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_020_visual_user_backpack_image_is_correct(driver):
     """TC-PROD-020: visual_user should show the real Backpack image."""
+    # Defect probe: expected to fail because the Backpack card shows a
+    # 404 placeholder image instead of the backpack photo.
     page = login_inventory(driver, VISUAL_USER)
     sources = dict(zip(page.get_product_names(), page.get_product_image_sources()))
     source = sources.get(BACKPACK) or ""
@@ -246,6 +277,8 @@ def test_tc_prod_020_visual_user_backpack_image_is_correct(driver):
 @pytest.mark.defect_probe
 def test_tc_prod_021_problem_user_product_detail_matches(driver):
     """TC-PROD-021: clicking Sauce Labs Backpack should open the Backpack detail page."""
+    # Defect probe: expected to fail because every product name opens the
+    # same detail page for problem_user.
     page = login_inventory(driver, PROBLEM_USER)
     page.open_product(BACKPACK)
     detail_name = driver.find_element(By.CLASS_NAME, "inventory_details_name").text

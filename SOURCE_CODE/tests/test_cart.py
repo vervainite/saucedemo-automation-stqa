@@ -1,9 +1,22 @@
+"""Shopping cart tests (TC-CART-001 to TC-CART-015).
+
+TC-CART-001..013 check the normal standard_user cart flow.
+TC-CART-014 and TC-CART-015 are defect probes for the error_user and
+visual_user accounts; see the inventory test file for how probes work.
+"""
+
 import pytest
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-from config.config import ERROR_USER, EXPECTED_PRODUCTS, PASSWORD, STANDARD_USER, VISUAL_USER
+from config.config import (
+    ERROR_USER,
+    EXPECTED_PRODUCTS,
+    PASSWORD,
+    STANDARD_USER,
+    VISUAL_USER,
+)
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from pages.inventory_page import InventoryPage
@@ -15,6 +28,7 @@ ONESIE = "Sauce Labs Onesie"
 
 
 def login_inventory(driver, user=STANDARD_USER):
+    """Log in as `user` and return the InventoryPage for the product grid."""
     login = LoginPage(driver)
     login.open()
     login.login(user, PASSWORD)
@@ -22,6 +36,7 @@ def login_inventory(driver, user=STANDARD_USER):
 
 
 def login_add_to_cart(driver, names, user=STANDARD_USER):
+    """Log in as `user`, add each product in `names`, then open the cart."""
     inventory = login_inventory(driver, user)
     for name in names:
         inventory.add_to_cart(name)
@@ -100,6 +115,7 @@ def test_tc_cart_008_badge_persists_across_pages(driver):
     cart.continue_shopping()
     inventory = InventoryPage(driver)
     assert inventory.wait_for_badge_count(2) == 2
+    # Reloading the inventory should keep the same badge count.
     driver.refresh()
     assert inventory.wait_for_badge_count(2) == 2
 
@@ -150,6 +166,7 @@ def test_tc_cart_013_prices_match_inventory(driver):
 @pytest.mark.defect_probe
 def test_tc_cart_014_error_user_can_add_to_cart(driver):
     """TC-CART-014: error_user can add a product and see it in the cart."""
+    # Defect probe that passes: error_user can still add a product.
     cart = login_add_to_cart(driver, [BACKPACK], user=ERROR_USER)
     assert cart.get_item_names() == [BACKPACK]
     assert cart.has_cart_badge()
@@ -159,6 +176,9 @@ def test_tc_cart_014_error_user_can_add_to_cart(driver):
 @pytest.mark.defect_probe
 def test_tc_cart_015_visual_user_checkout_button_position(driver):
     """TC-CART-015: the Checkout button should sit on the same row as Continue Shopping."""
+    # Defect probe: expected to fail because visual_user moves the Checkout
+    # button above the item list (y=0) instead of next to Continue Shopping.
+    # rect["y"] is the distance from the top of the page in pixels.
     cart = login_add_to_cart(driver, [BACKPACK], user=VISUAL_USER)
     checkout = cart.find(cart.CHECKOUT_BUTTON).rect
     continue_button = cart.find(cart.CONTINUE_SHOPPING_BUTTON).rect

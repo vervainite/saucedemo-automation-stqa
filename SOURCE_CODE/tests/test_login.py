@@ -1,3 +1,11 @@
+"""Login tests (TC-LOGIN-001 to TC-LOGIN-014).
+
+Every test opens the login page in a fresh browser (the `driver` fixture),
+performs one login scenario and checks what the user sees. Markers such as
+`login`, `smoke`, `negative` and `ui` group the tests so a subset can be
+run with, for example, `pytest -m smoke`.
+"""
+
 import pytest
 
 from config.config import (
@@ -13,6 +21,7 @@ from pages.login_page import LoginPage
 
 
 def open_login(driver):
+    """Open the SauceDemo login page and return the LoginPage object."""
     page = LoginPage(driver)
     page.open()
     return page
@@ -37,6 +46,7 @@ def test_tc_login_001_valid_credentials_redirect_to_inventory(driver):
         ("", PASSWORD, "Username is required"),
         (STANDARD_USER, "", "Password is required"),
     ],
+    # The ids are the names shown in the HTML report for each input set.
     ids=[
         "TC-LOGIN-002-invalid-username",
         "TC-LOGIN-003-invalid-password",
@@ -48,6 +58,8 @@ def test_tc_login_002_to_005_invalid_credentials_are_rejected(
     driver, username, password, expected_error
 ):
     """TC-LOGIN-002..005: invalid or missing credentials show the matching error."""
+    # One test function covers four official test cases; pytest runs it
+    # once per row above and checks the error message for each row.
     page = open_login(driver)
     page.login(username, password)
     assert expected_error in page.get_error_message()
@@ -124,6 +136,7 @@ def test_tc_login_012_login_page_title(driver):
 def test_tc_login_013_performance_glitch_user_can_log_in(driver):
     """TC-LOGIN-013: performance_glitch_user logs in, only slower."""
     page = open_login(driver)
+    # This account is slow on purpose, so give the login a 30 second wait.
     page.login(PERFORMANCE_GLITCH_USER, PASSWORD, timeout=30)
     assert "inventory.html" in driver.current_url
 

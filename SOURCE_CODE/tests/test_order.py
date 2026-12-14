@@ -1,3 +1,10 @@
+"""Checkout overview and order completion tests (TC-OVR-001..007, TC-ORD-001..006).
+
+The overview tests check the order summary page (item list, subtotal,
+tax, total, payment and shipping). The order tests complete a purchase
+and check the confirmation page and the cart state after the order.
+"""
+
 import pytest
 
 from config.config import (
@@ -21,6 +28,7 @@ TWO_ITEMS = [BACKPACK, BIKE_LIGHT]
 
 
 def login_inventory(driver):
+    """Log in as standard_user and return the InventoryPage."""
     login = LoginPage(driver)
     login.open()
     login.login(STANDARD_USER, PASSWORD)
@@ -28,6 +36,7 @@ def login_inventory(driver):
 
 
 def go_to_overview(driver, names=None):
+    """Log in, add the given products, and fill checkout to reach the overview."""
     names = names or TWO_ITEMS
     inventory = login_inventory(driver)
     for name in names:
@@ -54,6 +63,7 @@ def test_tc_ovr_002_item_total(driver):
     """TC-OVR-002: the item total equals the sum of the product prices."""
     overview = go_to_overview(driver)
     expected = sum(EXPECTED_PRODUCTS[name] for name in TWO_ITEMS)
+    # approx allows a half-cent rounding difference on the displayed amount.
     assert overview.get_subtotal() == pytest.approx(expected, abs=0.01)
 
 
@@ -105,6 +115,7 @@ def test_tc_ovr_007_payment_and_shipping_information(driver):
 @pytest.mark.smoke
 def test_tc_ord_001_complete_successful_transaction(driver):
     """TC-ORD-001: a full purchase ends on the confirmation page."""
+    # Walk through the whole purchase: login, add item, cart, checkout, finish.
     inventory = login_inventory(driver)
     inventory.add_to_cart(BACKPACK)
     inventory.open_cart()

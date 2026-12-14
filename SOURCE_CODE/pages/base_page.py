@@ -1,4 +1,16 @@
-from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
+"""Common browser actions shared by every page object.
+
+Every page class (LoginPage, InventoryPage, CartPage, ...) inherits from
+BasePage, so the low-level Selenium calls live in one place. The retry
+helpers exist because headless Chrome sometimes drops clicks and keyboard
+input on this site; each helper checks that the action really worked
+before moving on.
+"""
+
+from selenium.common.exceptions import (
+    StaleElementReferenceException,
+    TimeoutException,
+)
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -9,25 +21,36 @@ class BasePage:
     """Shared browser actions inherited by every page object."""
 
     def __init__(self, driver):
+        """Store the browser and create a reusable WebDriverWait."""
         self.driver = driver
         self.wait = WebDriverWait(driver, DEFAULT_TIMEOUT)
 
     def open(self, url):
+        """Open a URL in the browser."""
         self.driver.get(url)
 
     def find(self, locator):
+        """Wait until the element exists in the page and return it."""
         return self.wait.until(EC.presence_of_element_located(locator))
 
     def find_all(self, locator):
+        """Wait until at least one matching element exists and return all."""
         return self.wait.until(EC.presence_of_all_elements_located(locator))
 
     def find_now(self, locator):
+        """Return matching elements immediately, without waiting.
+
+        Used when an empty list is a valid answer, for example counting
+        the items in an empty cart.
+        """
         return self.driver.find_elements(*locator)
 
     def click(self, locator):
+        """Wait until the element can be clicked, then click it once."""
         self.wait.until(EC.element_to_be_clickable(locator)).click()
 
     def _wait_for_effect(self, condition, timeout):
+        """Return True if the condition becomes true within the timeout."""
         try:
             WebDriverWait(self.driver, timeout).until(condition)
             return True
@@ -43,11 +66,14 @@ class BasePage:
         """
         last_error = None
         for _ in range(attempts):
+            # 1. Try a normal mouse click.
             self.wait.until(EC.element_to_be_clickable(locator)).click()
             if self._wait_for_effect(condition, timeout):
                 return
+            # 2. Give a slow page one more second before trying again.
             if self._wait_for_effect(condition, 1):
                 return
+            # 3. Fall back to calling the element's click handler in JavaScript.
             try:
                 self.js_click(locator)
                 if self._wait_for_effect(condition, timeout):
@@ -82,15 +108,23 @@ class BasePage:
                 element.clear()
                 if text:
                     element.send_keys(text)
+                # Read the field back to check that every character arrived.
                 if (element.get_attribute("value") or "") == text:
                     return
                 self.js_set_value(locator, text)
                 if self._wait_for_value(locator, text):
                     return
             except StaleElementReferenceException:
+                # The field was redrawn; wait for the new one and try again.
                 continue
 
     def js_set_value(self, locator, text):
+        """Set a field's value with JavaScript and fire its input event.
+
+        The browser's native value setter is used (instead of
+        element.value = text) so React treats the change exactly like
+        real keyboard input.
+        """
         element = self.wait.until(EC.presence_of_element_located(locator))
         self.driver.execute_script(
             "const el = arguments[0], v = arguments[1];"
@@ -103,21 +137,27 @@ class BasePage:
         )
 
     def _wait_for_value(self, locator, text, timeout=1):
+        """Return True if the field shows `text` within the timeout."""
         try:
             WebDriverWait(self.driver, timeout, poll_frequency=0.05).until(
-                lambda d: (d.find_element(*locator).get_attribute("value") or "") == text
+                lambda d: (
+                    d.find_element(*locator).get_attribute("value") or ""
+                ) == text
             )
             return True
         except TimeoutException:
             return False
 
     def get_text(self, locator):
+        """Wait for the element to be visible and return its text."""
         return self.wait.until(EC.visibility_of_element_located(locator)).text
 
     def get_texts(self, locator):
+        """Wait for all matching elements and return their texts as a list."""
         return [element.text for element in self.find_all(locator)]
 
     def is_visible(self, locator, timeout=DEFAULT_TIMEOUT):
+        """Return True if the element is visible within the timeout."""
         try:
             WebDriverWait(self.driver, timeout).until(
                 EC.visibility_of_element_located(locator)
@@ -127,6 +167,7 @@ class BasePage:
             return False
 
     def is_present(self, locator, timeout=DEFAULT_TIMEOUT):
+        """Return True if the element exists in the page within the timeout."""
         try:
             WebDriverWait(self.driver, timeout).until(
                 EC.presence_of_element_located(locator)
@@ -136,7 +177,9 @@ class BasePage:
             return False
 
     def wait_for_url(self, fragment, timeout=DEFAULT_TIMEOUT):
+        """Wait until the browser URL contains the given fragment."""
         self.wait.until(EC.url_contains(fragment))
 
     def current_url(self):
+        """Return the address the browser is currently on."""
         return self.driver.current_url

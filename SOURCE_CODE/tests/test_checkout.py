@@ -1,3 +1,10 @@
+"""Checkout information form tests (TC-CHK-001 to TC-CHK-013).
+
+TC-CHK-001..010 check the normal standard_user form flow.
+TC-CHK-011..013 are defect probes for the error_user and problem_user
+accounts; see the inventory test file for how probes work.
+"""
+
 import pytest
 from selenium.webdriver.common.by import By
 
@@ -19,6 +26,7 @@ BACKPACK = "Sauce Labs Backpack"
 
 
 def go_to_checkout_information(driver, user=STANDARD_USER):
+    """Log in as `user`, add the Backpack and open the checkout form."""
     login = LoginPage(driver)
     login.open()
     login.login(user, PASSWORD)
@@ -49,6 +57,7 @@ def test_tc_chk_001_valid_information_proceeds_to_overview(driver):
         ("Sabian", "Estrera", "", "Postal Code is required"),
         ("", "", "", "First Name is required"),
     ],
+    # The ids are the names shown in the HTML report for each input set.
     ids=[
         "TC-CHK-002-empty-first-name",
         "TC-CHK-003-empty-last-name",
@@ -60,6 +69,8 @@ def test_tc_chk_002_to_005_required_field_validation(
     driver, first_name, last_name, postal_code, expected_error
 ):
     """TC-CHK-002..005: each required field is validated with its own message."""
+    # One test function covers four official test cases; each row leaves a
+    # different field empty and expects the matching error message.
     checkout = go_to_checkout_information(driver)
     checkout.fill_information(first_name, last_name, postal_code)
     checkout.continue_checkout()
@@ -120,8 +131,12 @@ def test_tc_chk_010_names_with_spaces_are_accepted(driver):
 @pytest.mark.defect_probe
 def test_tc_chk_011_error_user_blank_last_name_should_not_advance(driver):
     """TC-CHK-011: Continue should stay on the form when the Last Name is empty."""
+    # Defect probe: expected to fail because error_user never fills in the
+    # Last Name field, yet Continue still moves to the overview page.
     checkout = go_to_checkout_information(driver, user=ERROR_USER)
     checkout.fill_information(CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE)
+    # Press Continue and wait until either the overview opens or an error
+    # banner appears (the two possible outcomes of the click).
     checkout.click_and_wait(
         checkout.CONTINUE_BUTTON,
         lambda d: "checkout-step-two.html" in d.current_url
@@ -136,6 +151,8 @@ def test_tc_chk_011_error_user_blank_last_name_should_not_advance(driver):
 @pytest.mark.defect_probe
 def test_tc_chk_012_error_user_last_name_accepts_input(driver):
     """TC-CHK-012: the Last Name field should keep the typed name for error_user."""
+    # Defect probe: expected to fail because the Last Name field of
+    # error_user stays empty after typing.
     checkout = go_to_checkout_information(driver, user=ERROR_USER)
     checkout.type(checkout.LAST_NAME, CUSTOMER_LAST_NAME)
     value = driver.find_element(*checkout.LAST_NAME).get_attribute("value")
@@ -148,6 +165,8 @@ def test_tc_chk_012_error_user_last_name_accepts_input(driver):
 @pytest.mark.defect_probe
 def test_tc_chk_013_problem_user_checkout_keeps_typed_information(driver):
     """TC-CHK-013: the checkout form should keep the typed customer information for problem_user."""
+    # Defect probe: expected to fail because problem_user shifts the typed
+    # text into the wrong fields (First Name shows Estrera, Last Name is empty).
     checkout = go_to_checkout_information(driver, user=PROBLEM_USER)
     checkout.fill_information(CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE)
     values = [
