@@ -3,7 +3,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-from config.config import EXPECTED_PRODUCTS, PASSWORD, PROBLEM_USER, STANDARD_USER
+from config.config import EXPECTED_PRODUCTS, PASSWORD, PROBLEM_USER, STANDARD_USER, VISUAL_USER
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 
@@ -214,4 +214,41 @@ def test_tc_prod_018_problem_user_sorting_works(driver):
         pass
     assert page.get_product_names() == expected, (
         "Sorting Z to A did not reorder the grid for problem_user"
+    )
+
+
+@pytest.mark.inventory
+@pytest.mark.defect_probe
+def test_tc_prod_019_visual_user_prices_match_catalogue(driver):
+    """TC-PROD-019: visual_user should show the catalogue price for every product."""
+    page = login_inventory(driver, VISUAL_USER)
+    names = page.get_product_names()
+    expected = [EXPECTED_PRODUCTS[name] for name in names]
+    actual = page.get_product_prices()
+    assert actual == expected, (
+        f"visual_user shows prices {actual} instead of the catalogue prices {expected}"
+    )
+
+
+@pytest.mark.inventory
+@pytest.mark.defect_probe
+def test_tc_prod_020_visual_user_backpack_image_is_correct(driver):
+    """TC-PROD-020: visual_user should show the real Backpack image."""
+    page = login_inventory(driver, VISUAL_USER)
+    sources = dict(zip(page.get_product_names(), page.get_product_image_sources()))
+    source = sources.get(BACKPACK) or ""
+    assert "sauce-backpack" in source, (
+        f"visual_user shows {source} for {BACKPACK}"
+    )
+
+
+@pytest.mark.inventory
+@pytest.mark.defect_probe
+def test_tc_prod_021_problem_user_product_detail_matches(driver):
+    """TC-PROD-021: clicking Sauce Labs Backpack should open the Backpack detail page."""
+    page = login_inventory(driver, PROBLEM_USER)
+    page.open_product(BACKPACK)
+    detail_name = driver.find_element(By.CLASS_NAME, "inventory_details_name").text
+    assert BACKPACK in detail_name, (
+        f"Clicking {BACKPACK} opened the {detail_name} detail page"
     )

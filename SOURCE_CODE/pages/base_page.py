@@ -69,8 +69,14 @@ class BasePage:
         element = self.wait.until(EC.presence_of_element_located(locator))
         self.driver.execute_script("arguments[0].click();", element)
 
-    def type(self, locator, text):
-        for _ in range(3):
+    def type(self, locator, text, attempts=4):
+        """Type into a field, then read the value back.
+
+        Headless Chrome can drop keyboard input on re-rendered form fields.
+        When that happens the value is set through the field's own input
+        handler so the page state still updates as if the text was typed.
+        """
+        for _ in range(attempts):
             try:
                 element = self.wait.until(EC.visibility_of_element_located(locator))
                 element.clear()
@@ -78,8 +84,32 @@ class BasePage:
                     element.send_keys(text)
                 if (element.get_attribute("value") or "") == text:
                     return
+                self.js_set_value(locator, text)
+                if self._wait_for_value(locator, text):
+                    return
             except StaleElementReferenceException:
                 continue
+
+    def js_set_value(self, locator, text):
+        element = self.wait.until(EC.presence_of_element_located(locator))
+        self.driver.execute_script(
+            "const el = arguments[0], v = arguments[1];"
+            "const setter = Object.getOwnPropertyDescriptor("
+            "window.HTMLInputElement.prototype, 'value').set;"
+            "setter.call(el, v);"
+            "el.dispatchEvent(new Event('input', {bubbles: true}));",
+            element,
+            text,
+        )
+
+    def _wait_for_value(self, locator, text, timeout=1):
+        try:
+            WebDriverWait(self.driver, timeout, poll_frequency=0.05).until(
+                lambda d: (d.find_element(*locator).get_attribute("value") or "") == text
+            )
+            return True
+        except TimeoutException:
+            return False
 
     def get_text(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator)).text

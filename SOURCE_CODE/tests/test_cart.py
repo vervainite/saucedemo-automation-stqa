@@ -3,7 +3,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-from config.config import ERROR_USER, EXPECTED_PRODUCTS, PASSWORD, STANDARD_USER
+from config.config import ERROR_USER, EXPECTED_PRODUCTS, PASSWORD, STANDARD_USER, VISUAL_USER
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from pages.inventory_page import InventoryPage
@@ -153,3 +153,15 @@ def test_tc_cart_014_error_user_can_add_to_cart(driver):
     cart = login_add_to_cart(driver, [BACKPACK], user=ERROR_USER)
     assert cart.get_item_names() == [BACKPACK]
     assert cart.has_cart_badge()
+
+
+@pytest.mark.cart
+@pytest.mark.defect_probe
+def test_tc_cart_015_visual_user_checkout_button_position(driver):
+    """TC-CART-015: the Checkout button should sit on the same row as Continue Shopping."""
+    cart = login_add_to_cart(driver, [BACKPACK], user=VISUAL_USER)
+    checkout = cart.find(cart.CHECKOUT_BUTTON).rect
+    continue_button = cart.find(cart.CONTINUE_SHOPPING_BUTTON).rect
+    assert abs(checkout["y"] - continue_button["y"]) <= 20, (
+        f"Checkout button sits at y={checkout['y']}, Continue Shopping at y={continue_button['y']}"
+    )

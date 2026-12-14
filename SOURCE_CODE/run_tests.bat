@@ -42,15 +42,15 @@ if not exist reports mkdir reports
 if not exist screenshots mkdir screenshots
 
 echo.
-echo Running all 71 test cases. This takes about 6 to 8 minutes.
+echo Running all 77 test cases. This takes about 6 to 8 minutes.
 echo.
 python -m pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml
 set RESULT=%ERRORLEVEL%
 
 echo.
 echo Report: reports\test_report.html
-echo Note: 4 failures are expected. They are defect probes for the SauceDemo
-echo problem_user and error_user accounts, documented in the DOCUMENTATION folder.
+echo Note: 10 failures are expected. They are defect probes for the SauceDemo
+echo problem_user, error_user and visual_user accounts, documented in the DOCUMENTATION folder.
 echo.
 
 if exist "reports\test_report.html" start "" "reports\test_report.html"

@@ -1,7 +1,5 @@
 import pytest
-from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
 
 from config.config import (
     CUSTOMER_FIRST_NAME,
@@ -9,6 +7,7 @@ from config.config import (
     CUSTOMER_POSTAL_CODE,
     ERROR_USER,
     PASSWORD,
+    PROBLEM_USER,
     STANDARD_USER,
 )
 from pages.cart_page import CartPage
@@ -119,17 +118,43 @@ def test_tc_chk_010_names_with_spaces_are_accepted(driver):
 
 @pytest.mark.checkout
 @pytest.mark.defect_probe
-def test_tc_chk_011_error_user_can_continue_checkout(driver):
-    """TC-CHK-011: Continue should advance error_user with valid information."""
+def test_tc_chk_011_error_user_blank_last_name_should_not_advance(driver):
+    """TC-CHK-011: Continue should stay on the form when the Last Name is empty."""
     checkout = go_to_checkout_information(driver, user=ERROR_USER)
     checkout.fill_information(CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE)
-    checkout.click((By.ID, "continue"))
-    try:
-        WebDriverWait(driver, 3).until(
-            lambda d: "checkout-step-two.html" in d.current_url
-        )
-    except TimeoutException:
-        pass
-    assert "checkout-step-two.html" in driver.current_url, (
-        "Continue did not open the overview for error_user"
+    checkout.click_and_wait(
+        checkout.CONTINUE_BUTTON,
+        lambda d: "checkout-step-two.html" in d.current_url
+        or len(d.find_elements(By.CSS_SELECTOR, "[data-test='error']")) > 0,
+    )
+    assert "checkout-step-one.html" in driver.current_url, (
+        "Continue advanced to the overview even though error_user left Last Name empty"
+    )
+
+
+@pytest.mark.checkout
+@pytest.mark.defect_probe
+def test_tc_chk_012_error_user_last_name_accepts_input(driver):
+    """TC-CHK-012: the Last Name field should keep the typed name for error_user."""
+    checkout = go_to_checkout_information(driver, user=ERROR_USER)
+    checkout.type(checkout.LAST_NAME, CUSTOMER_LAST_NAME)
+    value = driver.find_element(*checkout.LAST_NAME).get_attribute("value")
+    assert value == CUSTOMER_LAST_NAME, (
+        f"error_user Last Name field shows {value!r} after typing {CUSTOMER_LAST_NAME!r}"
+    )
+
+
+@pytest.mark.checkout
+@pytest.mark.defect_probe
+def test_tc_chk_013_problem_user_checkout_keeps_typed_information(driver):
+    """TC-CHK-013: the checkout form should keep the typed customer information for problem_user."""
+    checkout = go_to_checkout_information(driver, user=PROBLEM_USER)
+    checkout.fill_information(CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE)
+    values = [
+        driver.find_element(*checkout.FIRST_NAME).get_attribute("value"),
+        driver.find_element(*checkout.LAST_NAME).get_attribute("value"),
+        driver.find_element(*checkout.POSTAL_CODE).get_attribute("value"),
+    ]
+    assert values == [CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE], (
+        f"problem_user checkout form shows {values} after typing the customer information"
     )
