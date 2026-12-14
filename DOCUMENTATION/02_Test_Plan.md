@@ -80,7 +80,7 @@
 | problem_user | secret_sauce | Anomaly probes (TC-PROD-016 to 018) |
 | performance_glitch_user | secret_sauce | Slow login (TC-LOGIN-013) |
 | error_user | secret_sauce | Checkout anomaly probe (TC-CART-014, TC-CHK-011) |
-| visual_user | secret_sauce | Visual observation only |
+| visual_user | secret_sauce | Login check (TC-LOGIN-014) |
 
 ### 5.2 Customer information
 
@@ -112,9 +112,9 @@ Two-product totals used in the overview tests: Backpack (29.99) + Bike Light (9.
 | Phase | Activity | Output | Status |
 |---|---|---|---|
 | 1 | Read the guidelines, explore SauceDemo, list scenarios | Requirement list, scenario list | Completed |
-| 2 | Write test cases and expected results | 70 documented test cases | Completed |
+| 2 | Write test cases and expected results | 71 documented test cases | Completed |
 | 3 | Build the framework: config, page objects, fixtures | Runnable POM framework | Completed |
-| 4 | Implement the automated tests and defect probes | 70 automated tests | Completed |
+| 4 | Implement the automated tests and defect probes | 71 automated tests | Completed |
 | 5 | Execute the suite and investigate failures | HTML report, XML, screenshots | Completed |
 | 6 | Write the defect, execution and summary reports | Reports | Completed |
 | 7 | Prepare the presentation and package the submission | PPTX, ZIP | Completed |
@@ -132,7 +132,7 @@ All phases were done in the week before the 13 December 2026 deadline.
 
 ### 7.2 Exit criteria
 
-1. All 70 test cases have been executed.
+1. All 71 test cases have been executed.
 2. Every failure has been analysed and classified as a defect or as intentional
    account behaviour.
 3. The HTML report and JUnit XML are generated from the final run.

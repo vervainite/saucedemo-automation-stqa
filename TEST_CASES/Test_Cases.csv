@@ -12,6 +12,7 @@ Login and Authentication,TC-LOGIN-010,Password field masking,Login page open,non
 Login and Authentication,TC-LOGIN-011,problem_user login,Login page open,problem_user / secret_sauce,"Enter credentials, click Login",Inventory page opens,problem_user reached inventory.html,PASS,None
 Login and Authentication,TC-LOGIN-012,Login page title,Login page open,none,Read the browser title,"Title is ""Swag Labs""","Browser title is ""Swag Labs""",PASS,None
 Login and Authentication,TC-LOGIN-013,performance_glitch_user login,Login page open,performance_glitch_user / secret_sauce,"Enter credentials, click Login",Inventory page opens within 30 seconds,performance_glitch_user reached inventory.html within the 30 second wait,PASS,None
+Login and Authentication,TC-LOGIN-014,visual_user login,Login page open,visual_user / secret_sauce,"Enter credentials, click Login",Inventory page opens,"visual_user reached inventory.html and the page title is ""Products""",PASS,None
 Product Inventory,TC-PROD-001,Inventory page loading,standard_user logged in,none,Read URL and page title,"inventory.html and title ""Products""","URL is inventory.html and page title is ""Products""",PASS,None
 Product Inventory,TC-PROD-002,Product count,Inventory page open,none,Count product cards,Six products are listed,6 product cards found,PASS,None
 Product Inventory,TC-PROD-003,Product names,Inventory page open,catalogue list,Read all product names,Names match the expected catalogue,All 6 product names matched the expected catalogue,PASS,None

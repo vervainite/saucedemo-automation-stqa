@@ -117,6 +117,12 @@ def add_to_cart(self, name):
 The expected result is the button switching to Remove, so the method cannot report
 success until the application really changed state.
 
+4. `type` verifies its work. After `clear()` and `send_keys()`, it reads the field's
+   value back and repeats up to three times if the text did not stick, which happens
+   when a React re-render replaces the input state during fast typing. For the checkout
+   form, `continue_checkout` also refills and resubmits when a validation error appears
+   even though complete data was supplied.
+
 ## 5. Why the Header Uses js_click
 
 During execution in headless Chrome 158, synthetic mouse clicks on elements in the fixed
@@ -204,6 +210,9 @@ IDs are preferred. XPath is used only where a product must be found by its own n
 |---|---|
 | BasePage.is_visible / is_present | Catch TimeoutException and return False instead of crashing |
 | click_and_wait | Catch TimeoutException, retry the click, re-raise after the final attempt |
+| BasePage.type | Read the field value back after typing and retry up to three times if it is empty or stale |
+| CheckoutPage.continue_checkout | Refill and resubmit when complete data is followed by a validation error |
+| InventoryPage.get_cart_badge_count | Treat StaleElementReferenceException as zero until the badge re-renders |
 | Screenshot hook | Wrapped in try/except so a screenshot problem cannot hide the original failure |
 | CartPage.get_item_names | Skip an element that goes stale during a React re-render |
 | Login fixture | Wait for the inventory URL after submitting credentials |

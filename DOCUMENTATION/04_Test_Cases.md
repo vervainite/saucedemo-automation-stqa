@@ -4,7 +4,7 @@
 
 **Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
 
-**Execution date:** 13 December 2026
+**Execution date:** 14 December 2026
 
 The Status column shows the result of the final automated run recorded in
 `05_Test_Execution_Report.md`. The Actual Result column records what the test observed
@@ -30,6 +30,7 @@ the test framework.
 | TC-LOGIN-011 | problem_user login | Login page open | problem_user / secret_sauce | Enter credentials, click Login | Inventory page opens | problem_user reached inventory.html | PASS | None |
 | TC-LOGIN-012 | Login page title | Login page open | none | Read the browser title | Title is "Swag Labs" | Browser title is "Swag Labs" | PASS | None |
 | TC-LOGIN-013 | performance_glitch_user login | Login page open | performance_glitch_user / secret_sauce | Enter credentials, click Login | Inventory page opens within 30 seconds | performance_glitch_user reached inventory.html within the 30 second wait | PASS | None |
+| TC-LOGIN-014 | visual_user login | Login page open | visual_user / secret_sauce | Enter credentials, click Login | Inventory page opens | visual_user reached inventory.html and the page title is "Products" | PASS | None |
 
 ## 2. Product Inventory
 
@@ -117,11 +118,11 @@ the test framework.
 
 | Result | Count |
 |---|---|
-| Total test cases | 70 |
-| Passed | 66 |
+| Total test cases | 71 |
+| Passed | 67 |
 | Failed | 4 |
 | Skipped | 0 |
-| Pass rate (excluding skipped) | 94.29 percent |
+| Pass rate (excluding skipped) | 94.37 percent |
 
 The four failures are the defect probes for the special accounts. They are explained in
 `06_Defect_Report.md`.

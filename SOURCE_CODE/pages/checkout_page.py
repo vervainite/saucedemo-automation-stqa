@@ -19,7 +19,10 @@ class CheckoutPage(BasePage):
     def get_page_title(self):
         return self.get_text(self.PAGE_TITLE)
 
+    _filled = None
+
     def fill_information(self, first_name, last_name, postal_code):
+        self._filled = (first_name, last_name, postal_code)
         self.type(self.FIRST_NAME, first_name)
         self.type(self.LAST_NAME, last_name)
         self.type(self.POSTAL_CODE, postal_code)
@@ -31,7 +34,14 @@ class CheckoutPage(BasePage):
         return len(driver.find_elements(By.CSS_SELECTOR, "[data-test='error']")) > 0
 
     def continue_checkout(self):
-        self.click_and_wait(self.CONTINUE_BUTTON, self._continue_finished)
+        for _ in range(3):
+            self.click_and_wait(self.CONTINUE_BUTTON, self._continue_finished)
+            if "checkout-step-two.html" in self.current_url():
+                return
+            filled = self._filled or ("", "", "")
+            if not all(filled) or not self.is_error_present(timeout=1):
+                return
+            self.fill_information(*filled)
 
     def cancel(self):
         self.click_and_wait(self.CANCEL_BUTTON, lambda d: "cart.html" in d.current_url)

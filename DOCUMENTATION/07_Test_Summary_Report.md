@@ -4,7 +4,7 @@
 
 **Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
 
-**Date:** 13 December 2026
+**Date:** 14 December 2026
 
 ## 1. Purpose
 
@@ -29,12 +29,12 @@ checks, as required by the course brief.
 
 | Metric | Value |
 |---|---|
-| Automated test cases | 70 |
-| Passed | 66 |
+| Automated test cases | 71 |
+| Passed | 67 |
 | Failed | 4 |
 | Skipped | 0 |
-| Pass rate | 94.29 percent |
-| Execution time | 6 minutes 18 seconds |
+| Pass rate | 94.37 percent |
+| Execution time | 5 minutes 40 seconds |
 | Defects documented | 4 |
 
 Every test case in the suite ran on a fresh Chrome session. No test depended on
@@ -56,7 +56,7 @@ The standard_user shopping flow passed every check, including totals: subtotal
 ## 5. Quality Assessment
 
 - The standard user journey (login, browse, cart, checkout, order, logout) works
-  as expected in all 66 passing checks.
+  as expected in all 67 passing checks.
 - The four failures are genuine application behavior, not flaky automation. Each
   failure was reproduced on repeat runs and is backed by a screenshot.
 - Synchronization uses explicit waits everywhere; no fixed sleeps are used in the
@@ -69,7 +69,7 @@ The standard_user shopping flow passed every check, including totals: subtotal
 1. Fix BUG-002 and BUG-004 first, because both block a complete purchase for the
    affected accounts.
 2. Add a regression run of the suite before any change to the checkout pages.
-3. Extend the suite with order history checks and with automated coverage for
+3. Extend the suite with order history checks and with visual regression checks for
    visual_user if visual testing becomes part of scope.
 4. Keep the HTML report as evidence for future regression cycles; compare pass
    counts run to run.
@@ -77,7 +77,7 @@ The standard_user shopping flow passed every check, including totals: subtotal
 ## 7. Conclusion
 
 The project delivered a working Pytest and Selenium framework with the Page
-Object Model, 70 automated test cases, an HTML report with embedded screenshots,
+Object Model, 71 automated test cases, an HTML report with embedded screenshots,
 a JUnit XML result file, and four documented defects with evidence. The suite
 meets and exceeds the 50-case course requirement and provides a repeatable
 regression baseline for the application.

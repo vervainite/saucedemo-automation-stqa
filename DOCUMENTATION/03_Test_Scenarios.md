@@ -17,7 +17,7 @@ case details, including preconditions, data, steps and status, are in
 | TS-LOGIN-07 | Submit the login form with both fields empty | Negative | TC-LOGIN-007 |
 | TS-LOGIN-08 | Check the login page UI and title | UI | TC-LOGIN-008, TC-LOGIN-010, TC-LOGIN-012 |
 | TS-LOGIN-09 | Dismiss the authentication error banner | UI | TC-LOGIN-009 |
-| TS-LOGIN-10 | Log in with the special accounts | Positive | TC-LOGIN-011, TC-LOGIN-013 |
+| TS-LOGIN-10 | Log in with the special accounts | Positive | TC-LOGIN-011, TC-LOGIN-013, TC-LOGIN-014 |
 
 ## 2. Product Inventory
 
@@ -77,10 +77,10 @@ case details, including preconditions, data, steps and status, are in
 
 | Module | Scenarios | Test cases |
 |---|---|---|
-| Login | 10 | 13 |
+| Login | 10 | 14 |
 | Inventory | 7 | 18 |
 | Cart | 6 | 14 |
 | Checkout information | 6 | 11 |
 | Overview and order | 8 | 11 |
 | Logout | 2 | 3 |
-| **Total** | **39** | **70** |
+| **Total** | **39** | **71** |

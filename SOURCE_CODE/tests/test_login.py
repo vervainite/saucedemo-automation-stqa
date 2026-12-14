@@ -6,7 +6,9 @@ from config.config import (
     PERFORMANCE_GLITCH_USER,
     PROBLEM_USER,
     STANDARD_USER,
+    VISUAL_USER,
 )
+from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 
 
@@ -135,3 +137,12 @@ def test_tc_login_013_performance_glitch_user_can_log_in(driver):
     page = open_login(driver)
     page.login(PERFORMANCE_GLITCH_USER, PASSWORD, timeout=30)
     assert "inventory.html" in driver.current_url
+
+
+@pytest.mark.login
+def test_tc_login_014_visual_user_can_log_in(driver):
+    """TC-LOGIN-014: visual_user logs in and reaches the inventory page."""
+    page = open_login(driver)
+    page.login(VISUAL_USER, PASSWORD)
+    assert "inventory.html" in driver.current_url
+    assert InventoryPage(driver).get_page_title() == "Products"

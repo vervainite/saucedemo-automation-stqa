@@ -1,3 +1,4 @@
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.select import Select
 from selenium.webdriver.support.ui import WebDriverWait
@@ -84,7 +85,12 @@ class InventoryPage(BasePage):
 
     def get_cart_badge_count(self):
         badges = self.driver.find_elements(*self.CART_BADGE)
-        return int(badges[0].text) if badges else 0
+        if not badges:
+            return 0
+        try:
+            return int(badges[0].text)
+        except StaleElementReferenceException:
+            return 0
 
     def wait_for_badge_count(self, expected, timeout=10):
         WebDriverWait(self.driver, timeout).until(

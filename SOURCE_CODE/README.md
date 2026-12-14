@@ -9,7 +9,7 @@ Study of the SauceDemo E-Commerce Application*.
 
 ## What the framework covers
 
-- 70 automated test cases across the six SauceDemo modules: login, inventory, cart,
+- 71 automated test cases across the six SauceDemo modules: login, inventory, cart,
   checkout information, checkout overview and order completion/logout.
 - Positive, negative, boundary, UI, data validation and regression checks.
 - Page Object Model with one class per page and a shared `BasePage`.
@@ -57,7 +57,7 @@ is not set.
 ## Running the tests
 
 The fastest way: double-click `run_tests.bat`. It checks Python and the packages
-(installing them if needed), runs all 70 tests with a visible Chrome window, writes
+(installing them if needed), runs all 71 tests with a visible Chrome window, writes
 the HTML and XML reports, and opens the report when it finishes. To run without a
 browser window:
 
@@ -137,7 +137,7 @@ SOURCE_CODE/
 │   ├── checkout_page.py       checkout information and order complete pages
 │   └── overview_page.py       order summary, totals, finish and cancel
 ├── tests/
-│   ├── test_login.py          TC-LOGIN-001 .. 013
+│   ├── test_login.py          TC-LOGIN-001 .. 014
 │   ├── test_inventory.py      TC-PROD-001 .. 018
 │   ├── test_cart.py           TC-CART-001 .. 014
 │   ├── test_checkout.py       TC-CHK-001 .. 011
@@ -166,7 +166,7 @@ All accounts use the password `secret_sauce`.
 | problem_user | Logs in; shows intentional anomalies (images, sorting, remove) |
 | performance_glitch_user | Logs in, but every action is slower |
 | error_user | Logs in; checkout step can fail intentionally |
-| visual_user | Logs in; visual differences only |
+| visual_user | Logs in; visual differences only (TC-LOGIN-014) |
 
 The four `defect_probe` tests in the suite follow the instructor note in the project
 guidelines: they record how the special accounts behave instead of treating every
@@ -183,13 +183,13 @@ documentation and bug reports.
 
 | Module | Test IDs | Tests |
 |---|---|---|
-| Login and authentication | TC-LOGIN-001 .. TC-LOGIN-013 | 13 |
+| Login and authentication | TC-LOGIN-001 .. TC-LOGIN-014 | 14 |
 | Product inventory | TC-PROD-001 .. TC-PROD-018 | 18 |
 | Shopping cart | TC-CART-001 .. TC-CART-014 | 14 |
 | Checkout information | TC-CHK-001 .. TC-CHK-011 | 11 |
 | Checkout overview and order | TC-OVR-001 .. TC-OVR-007, TC-ORD-001 .. TC-ORD-003, TC-ORD-006 | 11 |
 | Logout and access control | TC-ORD-004, TC-ORD-005, TC-ORD-007 | 3 |
-| **Total** | | **70** |
+| **Total** | | **71** |
 
 ## Author
 

@@ -105,7 +105,8 @@ The password for every account is `secret_sauce`.
   for the login redirect).
 - `error_user` can shop, but the Continue button on checkout information does not move
   to the overview.
-- `visual_user` logs in normally; differences are visual only.
+- `visual_user` logs in normally; differences are visual only. Login is checked by
+  TC-LOGIN-014.
 
 The tests for these accounts are marked `defect_probe`. Their failures are expected and
 are explained in the bug reports.

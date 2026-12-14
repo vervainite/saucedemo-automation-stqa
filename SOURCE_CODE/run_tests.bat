@@ -42,7 +42,7 @@ if not exist reports mkdir reports
 if not exist screenshots mkdir screenshots
 
 echo.
-echo Running all 70 test cases. This takes about 6 to 8 minutes.
+echo Running all 71 test cases. This takes about 6 to 8 minutes.
 echo.
 python -m pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml
 set RESULT=%ERRORLEVEL%

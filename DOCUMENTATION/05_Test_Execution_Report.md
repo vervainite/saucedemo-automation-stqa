@@ -4,7 +4,7 @@
 
 **Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
 
-**Execution date:** 13 December 2026
+**Execution date:** 14 December 2026
 
 **Report artifacts:** `TEST_REPORTS/test_report.html`, `TEST_REPORTS/test_results.xml`
 
@@ -29,33 +29,33 @@ set HEADLESS=true
 python -m pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml -q
 ```
 
-Total execution time: 378.36 seconds (6 minutes 18 seconds).
+Total execution time: 340.19 seconds (5 minutes 40 seconds).
 
 ## 3. Overall Result
 
 | Result | Count |
 |---|---|
-| Total test cases | 70 |
-| Passed | 66 |
+| Total test cases | 71 |
+| Passed | 67 |
 | Failed | 4 |
 | Skipped | 0 |
-| Pass rate | 94.29 percent |
+| Pass rate | 94.37 percent |
 
-Pass rate formula: passed / (total - skipped) = 66 / (70 - 0) = 94.29 percent.
+Pass rate formula: passed / (total - skipped) = 67 / (71 - 0) = 94.37 percent.
 
-The minimum requirement of 50 test cases is exceeded by 20 cases.
+The minimum requirement of 50 test cases is exceeded by 21 cases.
 
 ## 4. Result by Module
 
 | Module | Test file | Total | Passed | Failed |
 |---|---|---|---|---|
-| Login and Authentication | test_login.py | 13 | 13 | 0 |
+| Login and Authentication | test_login.py | 14 | 14 | 0 |
 | Product Inventory | test_inventory.py | 18 | 15 | 3 |
 | Shopping Cart | test_cart.py | 14 | 14 | 0 |
 | Checkout Information | test_checkout.py | 11 | 10 | 1 |
 | Checkout Overview and Order | test_order.py | 11 | 11 | 0 |
 | Logout and Access Control | test_logout.py | 3 | 3 | 0 |
-| Total | | 70 | 66 | 4 |
+| Total | | 71 | 67 | 4 |
 
 ## 5. Failed Tests
 
@@ -65,10 +65,10 @@ misbehaves, and keeps a screenshot as evidence.
 
 | Test case | Test | Duration | Assertion message |
 |---|---|---|---|
-| TC-PROD-016 | test_tc_prod_016_problem_user_product_images_are_unique | 4.77 s | problem_user renders 1 distinct image(s) for 6 products |
-| TC-PROD-017 | test_tc_prod_017_problem_user_can_remove_from_inventory | 8.16 s | Remove button did not clear the cart for problem_user |
-| TC-PROD-018 | test_tc_prod_018_problem_user_sorting_works | 8.17 s | Sorting Z to A did not reorder the grid for problem_user |
-| TC-CHK-011 | test_tc_chk_011_error_user_can_continue_checkout | 8.10 s | Continue did not open the overview for error_user |
+| TC-PROD-016 | test_tc_prod_016_problem_user_product_images_are_unique | 4.01 s | problem_user renders 1 distinct image(s) for 6 products |
+| TC-PROD-017 | test_tc_prod_017_problem_user_can_remove_from_inventory | 8.30 s | Remove button did not clear the cart for problem_user |
+| TC-PROD-018 | test_tc_prod_018_problem_user_sorting_works | 7.58 s | Sorting Z to A did not reorder the grid for problem_user |
+| TC-CHK-011 | test_tc_chk_011_error_user_can_continue_checkout | 7.76 s | Continue did not open the overview for error_user |
 
 Screenshots for each failure are stored in `SCREENSHOTS/` with readable names,
 and the same images are embedded in the HTML report.
@@ -80,8 +80,8 @@ and the same images are embedded in the HTML report.
 - `locked_out_user` produced the expected lock-out message (TC-LOGIN-006).
 - `problem_user` and `error_user` logged in normally; their defects appear only
   in catalog and checkout behavior, which is why TC-LOGIN-011 and TC-CART-014 pass.
-- `visual_user` is available in the test data but has no automated assertion in
-  this suite; its visual quirks are outside the current scope.
+- `visual_user` logged in and reached the inventory page (TC-LOGIN-014). Its visual
+  quirks do not change the functional checks, which is why the test passes.
 
 ## 7. How to Reproduce
 

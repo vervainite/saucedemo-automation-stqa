@@ -70,10 +70,16 @@ class BasePage:
         self.driver.execute_script("arguments[0].click();", element)
 
     def type(self, locator, text):
-        element = self.wait.until(EC.visibility_of_element_located(locator))
-        element.clear()
-        if text:
-            element.send_keys(text)
+        for _ in range(3):
+            try:
+                element = self.wait.until(EC.visibility_of_element_located(locator))
+                element.clear()
+                if text:
+                    element.send_keys(text)
+                if (element.get_attribute("value") or "") == text:
+                    return
+            except StaleElementReferenceException:
+                continue
 
     def get_text(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator)).text
