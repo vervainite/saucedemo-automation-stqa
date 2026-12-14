@@ -57,6 +57,8 @@ product image returns only 1 unique value across 6 products.
 - Screenshot: `SCREENSHOTS/TC-PROD-016_problem_user_images.png`
 - Execution log: `TEST_REPORTS/test_results.xml`, `TEST_REPORTS/test_report.html`
 
+![BUG-001: problem_user inventory with the same image on all six product cards](../SCREENSHOTS/TC-PROD-016_problem_user_images.png)
+
 ### BUG-002 - Remove button is a no-op for problem_user
 
 | Field | Description |
@@ -89,6 +91,8 @@ The cart badge stays at 1, so the item cannot be removed from the inventory grid
 - Screenshot: `SCREENSHOTS/TC-PROD-017_problem_user_remove.png`
 - Execution log: `TEST_REPORTS/test_results.xml`, `TEST_REPORTS/test_report.html`
 
+![BUG-002: problem_user inventory after Remove, the cart badge stays at 1 and the button still says Remove](../SCREENSHOTS/TC-PROD-017_problem_user_remove.png)
+
 ### BUG-003 - Sorting is a no-op for problem_user
 
 | Field | Description |
@@ -120,6 +124,8 @@ order and times out.
 - Failed test: `tests/test_inventory.py::test_tc_prod_018_problem_user_sorting_works`
 - Screenshot: `SCREENSHOTS/TC-PROD-018_problem_user_sorting.png`
 - Execution log: `TEST_REPORTS/test_results.xml`, `TEST_REPORTS/test_report.html`
+
+![BUG-003: problem_user with Name (Z to A) selected, the grid still shows names in ascending order](../SCREENSHOTS/TC-PROD-018_problem_user_sorting.png)
 
 ### BUG-004 - Continue does not advance for error_user
 
@@ -154,6 +160,8 @@ page did not advance.
 - Failed test: `tests/test_checkout.py::test_tc_chk_011_error_user_can_continue_checkout`
 - Screenshot: `SCREENSHOTS/TC-CHK-011_error_user_continue.png`
 - Execution log: `TEST_REPORTS/test_results.xml`, `TEST_REPORTS/test_report.html`
+
+![BUG-004: error_user still on Checkout: Your Information after clicking Continue, cart badge 1](../SCREENSHOTS/TC-CHK-011_error_user_continue.png)
 
 ## 3. Note on Intentional Demo Behavior
 
