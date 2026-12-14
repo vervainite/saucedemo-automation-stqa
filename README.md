@@ -36,7 +36,7 @@ completion/logout.
 | Folder / file | Contents |
 |---|---|
 | SOURCE_CODE/ | Framework: pages, tests, config, utilities, conftest.py, pytest.ini, requirements.txt |
-| DOCUMENTATION/ | SRS, test plan, scenarios, test cases, execution report, defect report, summary report, user manual, technical documentation |
+| DOCUMENTATION/ | SRS, test plan, scenarios, test cases, execution report, defect report (Markdown and Word), summary report, user manual, technical documentation |
 | TEST_CASES/ | Test_Cases.csv (all 77 cases in spreadsheet form) |
 | TEST_REPORTS/ | test_report.html (self-contained) and test_results.xml (JUnit) |
 | SCREENSHOTS/ | Evidence screenshots from the final execution |
