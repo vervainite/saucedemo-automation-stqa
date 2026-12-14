@@ -8,6 +8,8 @@
 
 **Date submitted:** 13 December 2026
 
+**GitHub repository:** https://github.com/vervainite/saucedemo-automation-stqa
+
 ## What this project is
 
 An automated test suite for the SauceDemo (Swag Labs) e-commerce demo site at

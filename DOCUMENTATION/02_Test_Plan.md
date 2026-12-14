@@ -67,7 +67,7 @@
 | pytest-rerunfailures | 16.7 |
 | Execution mode | Headless Chrome, window 1920 x 1080 |
 | Editor | Visual Studio Code |
-| Version control | Git and GitHub |
+| Version control | Git and GitHub: https://github.com/vervainite/saucedemo-automation-stqa |
 
 ## 5. Test Data
 
