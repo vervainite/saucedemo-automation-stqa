@@ -100,6 +100,8 @@ def test_tc_cart_008_badge_persists_across_pages(driver):
     cart.continue_shopping()
     inventory = InventoryPage(driver)
     assert inventory.wait_for_badge_count(2) == 2
+    driver.refresh()
+    assert inventory.wait_for_badge_count(2) == 2
 
 
 @pytest.mark.cart

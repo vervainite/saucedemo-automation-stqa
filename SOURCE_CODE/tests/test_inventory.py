@@ -154,6 +154,9 @@ def test_tc_prod_014_product_detail_page_opens(driver):
     assert "inventory-item.html" in driver.current_url
     detail_name = driver.find_element(By.CLASS_NAME, "inventory_details_name").text
     assert "Sauce Labs Fleece Jacket" in detail_name
+    driver.back()
+    assert "inventory.html" in driver.current_url
+    assert page.is_loaded()
 
 
 @pytest.mark.inventory

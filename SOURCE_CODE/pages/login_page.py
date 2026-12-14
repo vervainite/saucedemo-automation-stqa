@@ -5,8 +5,8 @@ from pages.base_page import BasePage
 
 
 class LoginPage(BasePage):
-    USERNAME = (By.ID, "user-name")
-    PASSWORD = (By.ID, "password")
+    USERNAME = (By.NAME, "user-name")
+    PASSWORD = (By.NAME, "password")
     LOGIN_BUTTON = (By.ID, "login-button")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
     ERROR_CLOSE_BUTTON = (By.CSS_SELECTOR, ".error-button")

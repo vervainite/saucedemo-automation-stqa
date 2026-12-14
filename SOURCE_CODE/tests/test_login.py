@@ -29,40 +29,29 @@ def test_tc_login_001_valid_credentials_redirect_to_inventory(driver):
 
 @pytest.mark.login
 @pytest.mark.negative
-def test_tc_login_002_invalid_username_is_rejected(driver):
-    """TC-LOGIN-002: an unknown username displays an authentication error."""
+@pytest.mark.parametrize(
+    "username,password,expected_error",
+    [
+        ("invalid_user", PASSWORD, "Username and password do not match"),
+        (STANDARD_USER, "wrong_password", "Username and password do not match"),
+        ("", PASSWORD, "Username is required"),
+        (STANDARD_USER, "", "Password is required"),
+    ],
+    ids=[
+        "TC-LOGIN-002-invalid-username",
+        "TC-LOGIN-003-invalid-password",
+        "TC-LOGIN-004-empty-username",
+        "TC-LOGIN-005-empty-password",
+    ],
+)
+def test_tc_login_002_to_005_invalid_credentials_are_rejected(
+    driver, username, password, expected_error
+):
+    """TC-LOGIN-002..005: invalid or missing credentials show the matching error."""
     page = open_login(driver)
-    page.login("invalid_user", PASSWORD)
-    assert "Username and password do not match" in page.get_error_message()
+    page.login(username, password)
+    assert expected_error in page.get_error_message()
     assert "inventory.html" not in driver.current_url
-
-
-@pytest.mark.login
-@pytest.mark.negative
-def test_tc_login_003_invalid_password_is_rejected(driver):
-    """TC-LOGIN-003: a wrong password displays an authentication error."""
-    page = open_login(driver)
-    page.login(STANDARD_USER, "wrong_password")
-    assert "Username and password do not match" in page.get_error_message()
-    assert "inventory.html" not in driver.current_url
-
-
-@pytest.mark.login
-@pytest.mark.negative
-def test_tc_login_004_empty_username_is_rejected(driver):
-    """TC-LOGIN-004: an empty username displays the required username error."""
-    page = open_login(driver)
-    page.login("", PASSWORD)
-    assert "Username is required" in page.get_error_message()
-
-
-@pytest.mark.login
-@pytest.mark.negative
-def test_tc_login_005_empty_password_is_rejected(driver):
-    """TC-LOGIN-005: an empty password displays the required password error."""
-    page = open_login(driver)
-    page.login(STANDARD_USER, "")
-    assert "Password is required" in page.get_error_message()
 
 
 @pytest.mark.login

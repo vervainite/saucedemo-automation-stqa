@@ -29,7 +29,7 @@ set HEADLESS=true
 python -m pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml -q
 ```
 
-Total execution time: 340.19 seconds (5 minutes 40 seconds).
+Total execution time: 384.03 seconds (6 minutes 24 seconds).
 
 ## 3. Overall Result
 
@@ -65,10 +65,10 @@ misbehaves, and keeps a screenshot as evidence.
 
 | Test case | Test | Duration | Assertion message |
 |---|---|---|---|
-| TC-PROD-016 | test_tc_prod_016_problem_user_product_images_are_unique | 4.01 s | problem_user renders 1 distinct image(s) for 6 products |
-| TC-PROD-017 | test_tc_prod_017_problem_user_can_remove_from_inventory | 8.30 s | Remove button did not clear the cart for problem_user |
-| TC-PROD-018 | test_tc_prod_018_problem_user_sorting_works | 7.58 s | Sorting Z to A did not reorder the grid for problem_user |
-| TC-CHK-011 | test_tc_chk_011_error_user_can_continue_checkout | 7.76 s | Continue did not open the overview for error_user |
+| TC-PROD-016 | test_tc_prod_016_problem_user_product_images_are_unique | 4.23 s | problem_user renders 1 distinct image(s) for 6 products |
+| TC-PROD-017 | test_tc_prod_017_problem_user_can_remove_from_inventory | 7.72 s | Remove button did not clear the cart for problem_user |
+| TC-PROD-018 | test_tc_prod_018_problem_user_sorting_works | 8.41 s | Sorting Z to A did not reorder the grid for problem_user |
+| TC-CHK-011 | test_tc_chk_011_error_user_can_continue_checkout | 8.47 s | Continue did not open the overview for error_user |
 
 Screenshots for each failure are stored in `SCREENSHOTS/` with readable names,
 and the same images are embedded in the HTML report.

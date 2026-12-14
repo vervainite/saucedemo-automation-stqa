@@ -49,7 +49,7 @@ the test framework.
 | TC-PROD-011 | Sort price high to low | Inventory page open | none | Select Price (high to low) | Prices are descending | Prices descending, from 49.99 to 7.99 | PASS | None |
 | TC-PROD-012 | Product images | Inventory page open | none | Read image sources and alt text | Six distinct http image sources, every alt text set | 6 distinct http image sources found; all 6 alt attributes non-empty | PASS | None |
 | TC-PROD-013 | Add button becomes Remove | Inventory page open | Sauce Labs Onesie | Click Add to cart, read the button text | Button text is Remove | Button text changed to "Remove" | PASS | None |
-| TC-PROD-014 | Product detail page | Inventory page open | Sauce Labs Fleece Jacket | Click the product name | inventory-item.html opens with the same product name | inventory-item.html opened showing "Sauce Labs Fleece Jacket" | PASS | None |
+| TC-PROD-014 | Product detail page | Inventory page open | Sauce Labs Fleece Jacket | Click the product name, then go back | inventory-item.html opens with the same product name; Back returns to the inventory | inventory-item.html opened showing "Sauce Labs Fleece Jacket"; Back returned to the inventory page | PASS | None |
 | TC-PROD-015 | Sidebar menu | Inventory page open | none | Click the burger menu | Sidebar shows Logout and Reset links | Sidebar opened with Logout and Reset App State links visible | PASS | None |
 | TC-PROD-016 | problem_user images | problem_user logged in | none | Read all image sources | Six distinct images are shown | Only 1 unique image source found across 6 products; all cards show the same image | FAIL | Defect probe, BUG-001. Screenshot: SCREENSHOTS/TC-PROD-016_problem_user_images.png |
 | TC-PROD-017 | problem_user remove | problem_user logged in | Sauce Labs Backpack | Add the product, click Remove | The item leaves the cart, badge becomes 0 | Cart badge stayed at 1 after clicking Remove; product was not removed | FAIL | Defect probe, BUG-002. Screenshot: SCREENSHOTS/TC-PROD-017_problem_user_remove.png |
@@ -66,7 +66,7 @@ the test framework.
 | TC-CART-005 | Remove all products | Two products in cart | both names | Remove every line | Cart is empty and the badge is hidden | Cart empty with 0 items and badge hidden | PASS | None |
 | TC-CART-006 | Continue shopping | One product in cart | none | Click Continue Shopping | Inventory page opens | Returned to inventory.html | PASS | None |
 | TC-CART-007 | Proceed to checkout | One product in cart | none | Click Checkout | Checkout information page opens | checkout-step-one.html opened | PASS | None |
-| TC-CART-008 | Badge persists | Two products in cart | none | Continue shopping, read the badge | Badge still shows 2 | Badge still shows 2 | PASS | None |
+| TC-CART-008 | Badge persists | Two products in cart | none | Continue shopping, read the badge, refresh the page, read the badge | Badge still shows 2 after continuing and after refresh | Badge showed 2 before and after refresh | PASS | None |
 | TC-CART-009 | Multiple products listed | Three products in cart | Backpack, Bike Light, Onesie | Open the cart | Three lines are listed | 3 product lines listed: Backpack, Bike Light, Onesie | PASS | None |
 | TC-CART-010 | Product quantities | Two products in cart | none | Read quantity labels | Each line shows quantity 1 | Each line shows quantity "1" | PASS | None |
 | TC-CART-011 | Cart page title | Cart open | none | Read the page title | Title is "Your Cart" | Page title is "Your Cart" | PASS | None |

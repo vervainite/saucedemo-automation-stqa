@@ -34,7 +34,7 @@ checks, as required by the course brief.
 | Failed | 4 |
 | Skipped | 0 |
 | Pass rate | 94.37 percent |
-| Execution time | 5 minutes 40 seconds |
+| Execution time | 6 minutes 24 seconds |
 | Defects documented | 4 |
 
 Every test case in the suite ran on a fresh Chrome session. No test depended on

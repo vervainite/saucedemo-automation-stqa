@@ -74,6 +74,10 @@ Locator scope is important. Product controls are found inside their own product 
 This prevents a test from clicking the button of the wrong product when several products
 share the same button text.
 
+Browser navigation uses `get()` to open a page, `back()` in TC-PROD-014 to return from a
+product detail page to the inventory, and `refresh()` in TC-CART-008 to confirm that the
+cart badge survives a page reload.
+
 ## 3. Browser Lifecycle and Fixtures
 
 | Fixture | Scope | Purpose |
@@ -174,7 +178,22 @@ pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/
 
 ## 7. Parametrization
 
-Checkout required-field validation uses one test function and a data table:
+Two data tables run one test function over several inputs: login negative cases
+(TC-LOGIN-002..005) and checkout required-field validation (TC-CHK-002..005).
+
+```python
+@pytest.mark.parametrize(
+    "username,password,expected_error",
+    [
+        ("invalid_user", PASSWORD, "Username and password do not match"),
+        (STANDARD_USER, "wrong_password", "Username and password do not match"),
+        ("", PASSWORD, "Username is required"),
+        (STANDARD_USER, "", "Password is required"),
+    ],
+    ids=["TC-LOGIN-002-invalid-username", "TC-LOGIN-003-invalid-password",
+         "TC-LOGIN-004-empty-username", "TC-LOGIN-005-empty-password"],
+)
+```
 
 ```python
 @pytest.mark.parametrize(
@@ -198,11 +217,13 @@ therefore points to the exact field that broke.
 | Locator type | Where it is used | Example |
 |---|---|---|
 | ID | Stable form and button ids | `login-button`, `continue`, `finish` |
+| Name attribute | The two login form fields | `user-name`, `password` |
 | CSS selector | Data-test attributes and repeated cards | `[data-test='error']`, `.inventory_item` |
 | XPath | Card-scoped product controls and named menu items | product card with a text match |
 | Class name | Titles and labels | `.title`, `.summary_tax_label` |
 
-IDs are preferred. XPath is used only where a product must be found by its own name.
+IDs are preferred and the login fields use their name attribute. XPath is used only where
+a product must be found by its own name.
 
 ## 9. Exception Handling
 

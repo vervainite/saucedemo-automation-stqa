@@ -14,7 +14,7 @@ Study of the SauceDemo E-Commerce Application*.
 - Positive, negative, boundary, UI, data validation and regression checks.
 - Page Object Model with one class per page and a shared `BasePage`.
 - Pytest fixtures for browser setup and teardown.
-- Parametrized required-field validation in the checkout module.
+- Parametrized invalid-login and required-field validation data sets.
 - Explicit waits (`WebDriverWait`) for every dynamic element.
 - Automatic screenshot capture on failure, embedded in the HTML report.
 - HTML report and JUnit XML output.
