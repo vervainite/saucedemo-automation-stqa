@@ -1,0 +1,72 @@
+# IT-TESTQUA31 Final Project - SauceDemo Automated Testing
+
+**Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
+
+**Course:** IT-TESTQUA31 Testing & Quality Assurance
+
+**Instructor:** Mr. Joie Velasco
+
+**Date submitted:** 13 December 2026
+
+## What this project is
+
+An automated test suite for the SauceDemo (Swag Labs) e-commerce demo site at
+https://www.saucedemo.com/. The suite is written in Python with Pytest and Selenium
+WebDriver, follows the Page Object Model, and covers six modules: login, product
+inventory, shopping cart, checkout information, checkout overview, and order
+completion/logout.
+
+- 70 automated test cases (requirement: at least 50)
+- 66 passed, 4 failed defect probes, 0 skipped
+- 4 documented defects, all reproducible
+- HTML report with embedded failure screenshots
+
+## Folder contents
+
+| Folder / file | Contents |
+|---|---|
+| SOURCE_CODE/ | Framework: pages, tests, config, utilities, conftest.py, pytest.ini, requirements.txt |
+| DOCUMENTATION/ | SRS, test plan, scenarios, test cases, execution report, defect report, summary report, user manual, technical documentation |
+| TEST_CASES/ | Test_Cases.csv (all 70 cases in spreadsheet form) |
+| TEST_REPORTS/ | test_report.html (self-contained) and test_results.xml (JUnit) |
+| SCREENSHOTS/ | Evidence screenshots from the final execution |
+| BUG_REPORTS/ | One report per defect (BUG-001 to BUG-004) |
+| PRESENTATION/ | Project presentation slides |
+
+## How to run the tests
+
+Requirements: Python 3.x, Google Chrome, and ChromeDriver on the PATH (or set the
+CHROMEDRIVER environment variable).
+
+```
+cd SOURCE_CODE
+pip install -r requirements.txt
+pytest
+pytest --html=reports/test_report.html --self-contained-html
+```
+
+To run headless:
+
+```
+set HEADLESS=true
+pytest
+```
+
+Default accounts use password `secret_sauce` (e.g. `standard_user`). See
+`DOCUMENTATION/08_User_Manual.md` for the complete guide.
+
+## Results at a glance
+
+| Module | Cases | Passed | Failed |
+|---|---|---|---|
+| Login | 13 | 13 | 0 |
+| Inventory | 18 | 15 | 3 |
+| Cart | 14 | 14 | 0 |
+| Checkout information | 11 | 10 | 1 |
+| Checkout overview / order | 11 | 11 | 0 |
+| Logout | 3 | 3 | 0 |
+| **Total** | **70** | **66** | **4** |
+
+Pass rate (excluding skipped): 94.29%. The four failures are deliberate defect
+probes against the SauceDemo anomaly accounts and are documented in
+`DOCUMENTATION/06_Defect_Report.md`.

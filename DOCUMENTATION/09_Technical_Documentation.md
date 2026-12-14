@@ -1,0 +1,253 @@
+# Technical Documentation
+
+This document explains how the automation framework is built and why each part exists.
+It is meant for the oral defense and for anyone who will maintain the project.
+
+## 1. Architecture Overview
+
+```
+                        +----------------------------+
+                        |          tests/            |
+                        |  test_login.py             |
+                        |  test_inventory.py         |
+                        |  test_cart.py              |
+                        |  test_checkout.py          |
+                        |  test_order.py             |
+                        |  test_logout.py            |
+                        +-------------+--------------+
+                                      |
+                                      | uses page objects only
+                                      v
+                        +----------------------------+
+                        |          pages/            |
+                        |  LoginPage                 |
+                        |  InventoryPage             |
+                        |  CartPage                  |
+                        |  CheckoutPage              |
+                        |  CheckoutCompletePage      |
+                        |  OverviewPage              |
+                        +-------------+--------------+
+                                      |
+                                      | inherits
+                                      v
+                        +----------------------------+
+                        |        BasePage            |
+                        |  waits, clicks, typing,    |
+                        |  visibility and URL checks |
+                        +-------------+--------------+
+                                      |
+                                      v
+                        +----------------------------+
+                        |  Selenium WebDriver        |
+                        |  Chrome / ChromeDriver     |
+                        +----------------------------+
+
+   config/config.py  --->  URL, accounts, data, timeouts, tax rate, catalogue
+   utilities/helpers.py -> price parsing, screenshots, element checks
+   conftest.py       --->  browser fixture, logged-in fixture, failure hook
+```
+
+The tests never call Selenium directly. They create a page object, call a named action
+such as `add_to_cart("Sauce Labs Backpack")`, and assert on data returned by the page
+object. Locators live in one place, so a changed element only needs one edit.
+
+## 2. Page Object Model
+
+| Class | Responsibility | Key methods |
+|---|---|---|
+| BasePage | Shared waits and element actions, exception handling | `find`, `click`, `click_and_wait`, `js_click`, `type`, `get_text`, `is_visible`, `is_present`, `wait_for_url` |
+| LoginPage | Login form and error banner | `open`, `login`, `get_error_message`, `dismiss_error`, `is_loaded` |
+| InventoryPage | Product grid, sorting, badge, menu | `get_products`, `add_to_cart`, `remove_from_cart`, `sort_by`, `open_product`, `open_cart`, `logout` |
+| CartPage | Cart lines and navigation | `get_item_names`, `get_item_prices`, `remove_item`, `remove_all_items`, `continue_shopping`, `checkout` |
+| CheckoutPage | Checkout information form | `fill_information`, `continue_checkout`, `cancel`, `dismiss_error` |
+| CheckoutCompletePage | Order confirmation page | `get_header_text`, `back_home`, `is_loaded` |
+| OverviewPage | Order summary and totals | `get_subtotal`, `get_tax`, `get_total`, `finish_order`, `cancel` |
+
+Locator scope is important. Product controls are found inside their own product card:
+
+```python
+"//div[@class='inventory_item']"
+"[.//*[contains(@class,'inventory_item_name') and normalize-space(text())='{name}']]"
+"//button[starts-with(@data-test,'add-to-cart')]"
+```
+
+This prevents a test from clicking the button of the wrong product when several products
+share the same button text.
+
+## 3. Browser Lifecycle and Fixtures
+
+| Fixture | Scope | Purpose |
+|---|---|---|
+| `driver` | function | Starts Chrome, applies headless and window options, validates the driver path, quits the browser after the test |
+| `login_page` | function | Returns a LoginPage bound to the driver |
+| `logged_in_driver` | function | Opens the login page, signs in as `standard_user`, waits for the inventory URL |
+
+Every test gets a fresh browser. This keeps tests independent: the cart contents of one
+test cannot leak into another, and any failure is repeatable on its own.
+
+The fixture factory also supports Firefox through the `BROWSER=firefox` environment
+variable. It was not executed because Firefox is not installed on the test machine.
+
+## 4. Synchronization Strategy
+
+The framework never uses `time.sleep()` to wait for the page.
+
+1. `WebDriverWait` with `expected_conditions` waits for elements to exist or become
+   visible and clickable.
+2. After a click that changes the page, the framework waits for the URL or for a
+   specific element state.
+3. `click_and_wait` closes the remaining gap. It performs the click, then waits for the
+   expected result. If the result does not appear within five seconds, it re-checks the
+   condition once more and then fires the element's own click handler through
+   `js_click`. This covers both a dropped synthetic click and a page that had not yet
+   attached its JavaScript handlers. The whole sequence repeats up to three times. If
+   three attempts still do not produce the result, the test fails with the real timeout
+   message.
+
+Example from the inventory page:
+
+```python
+def add_to_cart(self, name):
+    self.click_and_wait(
+        (By.XPATH, self._card_button_xpath(name, "add-to-cart")),
+        lambda _: (self._card_button_test_id(name) or "").startswith("remove"),
+    )
+```
+
+The expected result is the button switching to Remove, so the method cannot report
+success until the application really changed state.
+
+## 5. Why the Header Uses js_click
+
+During execution in headless Chrome 158, synthetic mouse clicks on elements in the fixed
+header (cart icon, burger menu) and in the slide-out sidebar were sometimes dropped before
+React handled them. The element existed, was visible and clickable, and no exception was
+raised, but navigation did not happen.
+
+For those controls the framework calls the element's own click handler:
+
+```python
+def js_click(self, locator):
+    element = self.wait.until(EC.presence_of_element_located(locator))
+    self.driver.execute_script("arguments[0].click();", element)
+```
+
+This still exercises the application's own handler and navigation; it only bypasses the
+coordinate-based mouse dispatch. Buttons inside the page content (login, add to cart,
+continue, finish, remove) start with the real `element.click()` call and fall back to
+`js_click` inside `click_and_wait` when the effect does not appear.
+
+## 6. Failure Screenshots and Reporting
+
+`conftest.py` implements `pytest_runtest_makereport`. When a test fails during its call
+phase and a driver exists, the hook:
+
+1. Reads the live browser.
+2. Saves a PNG through `utilities.helpers.take_screenshot`.
+3. Base64-encodes the image and appends it to the report as an embedded extra.
+
+Filename format:
+
+```
+test_name_YYYYmmdd_HHMMSS_random6.png
+```
+
+The timestamp and random suffix keep names unique when `pytest -n 4` runs several tests
+that fail in the same second.
+
+The report command produces two files:
+
+```bash
+pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml
+```
+
+| File | Contents |
+|---|---|
+| `reports/test_report.html` | Self-contained report: summary, timings, error text, embedded screenshots |
+| `reports/test_results.xml` | JUnit XML used to build the execution tables in the documentation |
+
+## 7. Parametrization
+
+Checkout required-field validation uses one test function and a data table:
+
+```python
+@pytest.mark.parametrize(
+    "first_name,last_name,postal_code,expected_error",
+    [
+        ("", "Santos", "6000", "First Name is required"),
+        ("Maria", "", "6000", "Last Name is required"),
+        ("Maria", "Santos", "", "Postal Code is required"),
+        ("", "", "", "First Name is required"),
+    ],
+    ids=["TC-CHK-002-empty-first-name", "TC-CHK-003-empty-last-name",
+         "TC-CHK-004-empty-postal-code", "TC-CHK-005-all-fields-empty"],
+)
+```
+
+Each data set has its own expected message and its own test ID in the report. A failure
+therefore points to the exact field that broke.
+
+## 8. Locator Strategy
+
+| Locator type | Where it is used | Example |
+|---|---|---|
+| ID | Stable form and button ids | `login-button`, `continue`, `finish` |
+| CSS selector | Data-test attributes and repeated cards | `[data-test='error']`, `.inventory_item` |
+| XPath | Card-scoped product controls and named menu items | product card with a text match |
+| Class name | Titles and labels | `.title`, `.summary_tax_label` |
+
+IDs are preferred. XPath is used only where a product must be found by its own name.
+
+## 9. Exception Handling
+
+| Location | Handling |
+|---|---|
+| BasePage.is_visible / is_present | Catch TimeoutException and return False instead of crashing |
+| click_and_wait | Catch TimeoutException, retry the click, re-raise after the final attempt |
+| Screenshot hook | Wrapped in try/except so a screenshot problem cannot hide the original failure |
+| CartPage.get_item_names | Skip an element that goes stale during a React re-render |
+| Login fixture | Wait for the inventory URL after submitting credentials |
+
+## 10. Markers and Configuration
+
+`pytest.ini` registers every marker so `--strict-markers` style checks and filtered runs
+work cleanly. Tests can be selected by module (`-m login`), by type (`-m negative`), or
+excluded (`-m "not defect_probe"`).
+
+| Setting | Value | Reason |
+|---|---|---|
+| `testpaths` | `tests` | Plain `pytest` runs the suite |
+| `addopts` | `-v -ra --tb=short` | Readable terminal output |
+| `pythonpath` | `.` | Imports such as `pages.login_page` work from the project root |
+
+## 11. Defect Probes
+
+SauceDemo ships accounts whose names describe their behaviour. The suite tests the
+documented expectation for those accounts and records the result:
+
+| Test | Account | Expected | Observed |
+|---|---|---|---|
+| TC-PROD-016 | problem_user | Six distinct product images | One image reused for all six products |
+| TC-PROD-017 | problem_user | Remove clears the item | Remove on the grid does nothing |
+| TC-PROD-018 | problem_user | Sorting Z to A reorders the grid | Grid order does not change |
+| TC-CHK-011 | error_user | Continue opens the overview | Stays on the information page |
+| TC-CART-014 | error_user | Item can be added to the cart | Passes, item is shown correctly |
+
+These are intentional demonstration behaviours, not production defects. They are reported
+separately so the main regression suite stays meaningful.
+
+## 12. Adding a New Test
+
+1. If the page is new, add a page class in `pages/` that inherits `BasePage`.
+2. Add locators as class constants and actions as methods that wait for their result.
+3. Add the test to the correct module in `tests/`, name it with its TC ID, and mark it.
+4. Use the `driver` or `logged_in_driver` fixture. Do not create a browser inside a test.
+5. Assert on page-object data, not on raw WebElements.
+6. Run `pytest tests/test_your_module.py` and then the full suite.
+
+## 13. Parallel Execution
+
+`pytest-xdist` starts one browser per worker. Because each test has its own driver and
+screenshots are uniquely named, no shared state exists between workers. The final
+defense run can use either the sequential command or `pytest -n 4`; the report looks the
+same in both cases.
