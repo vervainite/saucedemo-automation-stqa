@@ -1,4 +1,4 @@
-# IT-TESTQUA31 Final Project - SauceDemo Automated Testing
+# Design and Implementation of an Automated Software Testing Framework Using Python, Pytest, and Selenium WebDriver: A Case Study of the SauceDemo E-Commerce Application
 
 **Student:** ESTRERA, JOHN SABIAN B. - BSIT-3A
 
@@ -22,6 +22,14 @@ completion/logout.
 - 67 passed, 4 failed defect probes, 0 skipped
 - 4 documented defects, all reproducible
 - HTML report with embedded failure screenshots
+
+## Objectives
+
+1. Build an organized automated testing framework for SauceDemo using Python, Pytest, Selenium WebDriver and the Page Object Model.
+2. Cover the six major application modules with at least 50 automated test cases, including positive, negative, boundary, UI and data validation checks.
+3. Implement the required Selenium and Pytest concepts from the course guidelines: fixtures, parametrization, explicit waits, exception handling, screenshots and HTML reporting.
+4. Produce execution evidence: a self-contained HTML report, JUnit XML results and failure screenshots.
+5. Document the test plan, test scenarios, test cases, execution results, defects and recommendations.
 
 ## Folder contents
 
