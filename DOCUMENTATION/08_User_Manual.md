@@ -65,8 +65,13 @@ If you prefer the command line, all commands below are run from `SOURCE_CODE`.
 
 Terminal notes:
 
-- `-v` lists every test name, already enabled in `pytest.ini`.
+- When Chrome is visible, each step is shown like the defense demo: a cursor dot and
+  highlight ring move to the control, a caption banner names the step, and the step
+  pauses 1.5 seconds before the action. Headless runs skip the effect and finish faster.
+- Every test prints one PASSED or FAILED line, already enabled in `pytest.ini`.
 - `-ra` prints a short summary of non-passing tests, already enabled.
+- Tracebacks are turned off by default so only pass/fail results show; add
+  `--tb=short` on the command line when the full error detail is needed.
 - A failed test writes a PNG file to `screenshots/` automatically.
 - The exit code is 0 when all tests pass and 1 when at least one test fails, so ten
   failures are expected in a normal run.

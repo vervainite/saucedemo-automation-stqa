@@ -104,6 +104,12 @@ Generate the HTML report plus JUnit XML:
 pytest --html=reports/test_report.html --self-contained-html --junitxml=reports/test_results.xml
 ```
 
+Every pytest run writes `reports/test_report.html` and `reports/test_results.xml`
+automatically and opens the HTML report in Chrome when the run finishes. Failure
+screenshots go to `screenshots/` and are embedded in the HTML report. Pass
+`--html` / `--junitxml` only when you want a different report path or extra
+options.
+
 Run in parallel (faster on multi-core machines):
 
 ```bash
@@ -120,8 +126,18 @@ pytest --reruns 2 --reruns-delay 2
 The ten defect probes still fail on every retry, because the application itself
 misbehaves for those accounts.
 
-Add `-v` for a verbose terminal listing, or `-ra` for a short summary of non-passing tests.
-Both are already enabled in `pytest.ini`.
+The terminal output is kept minimal by default: one PASSED / FAILED line per test
+plus a short summary of non-passing tests and the final counts (set in `pytest.ini`,
+with tracebacks off). Add `--tb=short` for short tracebacks or `-q` for dots only.
+
+Visible full runs (the default `pytest`) first play the same six-account walkthrough
+as the defense demo: one Chrome window opens and shows the negative login,
+locked_out_user, standard_user, problem_user, performance_glitch_user, error_user
+and visual_user with the teal cursor dot, highlight ring, caption banner and 1.5
+second pauses (`DEMO_PAUSE` changes the pause). The 77 tests then run headless and
+print their PASSED / FAILED lines in the terminal. Targeted visible runs (a single
+file, test, or `-k` selection) skip the walkthrough and show the cursor and banner
+on each test step instead. Headless runs skip the walkthrough and stay fast.
 
 ## Project structure
 
@@ -144,7 +160,9 @@ SOURCE_CODE/
 │   ├── test_order.py          TC-OVR-001 .. 007, TC-ORD-001 .. 003, 006
 │   └── test_logout.py         TC-ORD-004, 005, 007
 ├── utilities/
-│   └── helpers.py             price parsing, screenshot capture, element checks
+│   ├── helpers.py             price parsing, screenshot capture, element checks
+│   ├── presentation.py        cursor, capsule banner and pause for targeted runs
+│   └── walkthrough.py         six-account visible walkthrough show
 ├── reports/                   generated HTML report and JUnit XML
 ├── screenshots/               failure screenshots
 ├── conftest.py                browser fixtures and failure screenshot hook
@@ -168,10 +186,11 @@ All accounts use the password `secret_sauce`.
 | error_user | Logs in; Last Name rejects typing and checkout validation is bypassed |
 | visual_user | Logs in; wrong prices, Backpack placeholder image, misplaced Checkout button (TC-PROD-019, 020, TC-CART-015) |
 
-The ten `defect_probe` tests in the suite follow the instructor note in the project
+The `defect_probe` tests in the suite follow the instructor note in the project
 guidelines: they record how the special accounts behave instead of treating every
-unexpected result as a normal-account bug. Their failures are explained in the
-documentation and bug reports.
+unexpected result as a normal-account bug. Ten of them fail on purpose (BUG-001 to
+BUG-010); TC-CART-014 passes because error_user can still add to the cart. The ten
+failures are explained in the documentation and bug reports.
 
 ## Reports and evidence
 

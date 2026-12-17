@@ -44,12 +44,22 @@ It is meant for the oral defense and for anyone who will maintain the project.
 
    config/config.py  --->  URL, accounts, data, timeouts, tax rate, catalogue
    utilities/helpers.py -> price parsing, screenshots, element checks
+   utilities/presentation.py -> cursor, caption banner and pause for targeted runs
+   utilities/walkthrough.py  -> six-account visible walkthrough show
    conftest.py       --->  browser fixture, logged-in fixture, failure hook
 ```
 
 The tests never call Selenium directly. They create a page object, call a named action
 such as `add_to_cart("Sauce Labs Backpack")`, and assert on data returned by the page
 object. Locators live in one place, so a changed element only needs one edit.
+
+In visible full runs (HEADLESS is false and the whole suite is selected),
+`conftest.py` first plays `utilities/walkthrough.py`, the same six-account
+walkthrough used by the defense demo with the cursor dot, caption banner and 1.5
+second step pause. The 77 tests then run headless and print their results in the
+terminal. Targeted visible runs skip the walkthrough and install
+`utilities/presentation.py`, which wraps the page actions with the same cursor and
+banner. Headless runs skip both and stay fast.
 
 ## 2. Page Object Model
 
@@ -243,13 +253,13 @@ a product must be found by its own name.
 ## 10. Markers and Configuration
 
 `pytest.ini` registers every marker so `--strict-markers` style checks and filtered runs
-work cleanly. Tests can be selected by module (`-m login`), by type (`-m negative`), or
-excluded (`-m "not defect_probe"`).
+work cleanly. Tests can be selected by marker (`-m login`, `-m negative`), by module path
+(`tests/test_cart.py`), or excluded (`-m "not defect_probe"`).
 
 | Setting | Value | Reason |
 |---|---|---|
 | `testpaths` | `tests` | Plain `pytest` runs the suite |
-| `addopts` | `-v -ra --tb=short` | Readable terminal output |
+| `addopts` | `--no-header -v --tb=no -ra` | Pass/fail lines only, no header or tracebacks |
 | `pythonpath` | `.` | Imports such as `pages.login_page` work from the project root |
 
 ## 11. Defect Probes
