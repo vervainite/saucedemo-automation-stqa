@@ -198,10 +198,10 @@ opens the checkout overview.
 **Actual result**
 
 First Name and Postal Code accept text, but the Last Name field stays empty even after
-typing. The automated check types "Estrera" into Last Name and reads the field value,
-which is "" (assertion message: "error_user Last Name field shows '' after typing
-'Estrera'"). Continue still advances to checkout-step-two.html even though Last Name is
-blank.
+typing. The automated check fills all three fields and reads the Last Name value, which
+is "" (assertion message: "error_user Last Name field shows '' after typing 'Estrera'");
+the form shows ['Sabian', '', '6000']. Continue still advances to checkout-step-two.html
+even though Last Name is blank.
 
 **Evidence**
 

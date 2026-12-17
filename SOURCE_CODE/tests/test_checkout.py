@@ -152,12 +152,23 @@ def test_tc_chk_011_error_user_blank_last_name_should_not_advance(driver):
 def test_tc_chk_012_error_user_last_name_accepts_input(driver):
     """TC-CHK-012: the Last Name field should keep the typed name for error_user."""
     # Defect probe: expected to fail because the Last Name field of
-    # error_user stays empty after typing.
+    # error_user stays empty after typing, while First Name and Postal Code
+    # accept their values.
     checkout = go_to_checkout_information(driver, user=ERROR_USER)
-    checkout.type(checkout.LAST_NAME, CUSTOMER_LAST_NAME)
-    value = driver.find_element(*checkout.LAST_NAME).get_attribute("value")
-    assert value == CUSTOMER_LAST_NAME, (
-        f"error_user Last Name field shows {value!r} after typing {CUSTOMER_LAST_NAME!r}"
+    checkout.fill_information(
+        CUSTOMER_FIRST_NAME, CUSTOMER_LAST_NAME, CUSTOMER_POSTAL_CODE
+    )
+    first_name = driver.find_element(*checkout.FIRST_NAME).get_attribute("value")
+    last_name = driver.find_element(*checkout.LAST_NAME).get_attribute("value")
+    postal_code = driver.find_element(*checkout.POSTAL_CODE).get_attribute("value")
+    assert first_name == CUSTOMER_FIRST_NAME, (
+        f"error_user First Name field shows {first_name!r}"
+    )
+    assert postal_code == CUSTOMER_POSTAL_CODE, (
+        f"error_user Postal Code field shows {postal_code!r}"
+    )
+    assert last_name == CUSTOMER_LAST_NAME, (
+        f"error_user Last Name field shows {last_name!r} after typing {CUSTOMER_LAST_NAME!r}"
     )
 
 
